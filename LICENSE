@@ -1,0 +1,15 @@
+Copyright 2026 IP Gordienko D. V. (Dmitry Gordienko) (https://deloist.ru). All rights reserved.
+
+The Chrome and Edge extension in extension/ is open source under the MIT License (extension/LICENSE).
+That licence covers only the files in that folder: not the app, its builds, the images, or the Deloist
+name and logo.
+
+Deloist Bots is proprietary software. The official builds published in GitHub Releases are free to use
+for any purpose, including commercial use, under the Deloist terms of use (https://deloist.ru/legal/offer).
+No licence to the source code is granted for version 0.5.0 and later.
+
+Source code of versions up to and including 0.4.13 that was published earlier remains under the
+PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0),
+as stated in those versions.
+
+Third-party components keep their own licences: see NOTICE and THIRD_PARTY/.
