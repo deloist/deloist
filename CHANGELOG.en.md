@@ -4,11 +4,16 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-01
+
+- **Every team tab on the bot screen.** The browser window shows the tabs of all bots in the team, each with the orb
+  of the bot working in it. Click another bot's tab to open that bot's screen and watch it work. The screen of a bot
+  that has no tab yet opens a new one instead of showing a teammate's tab.
 - **Error reports reach the developers on their own.** A crash, a bot or agent that fails to answer, and an error
   in the window are sent to the Deloist server without your conversations, files, keys or passwords, so bugs get
   fixed without asking you. What exactly is sent is in the privacy policy; turn it off in Settings → "Updates and
   about" → "Send error reports".
-- **Checks before answering.** A catalog bot can carry a short list of checks — safety, the person's state, memory, method and tone; before every answer it goes through them silently, in order, and the chat does not show it.
+- **Checks before answering.** A catalog bot can carry a short list of checks — safety, the person's state, memory, method and tone; before every answer it goes through them silently, in order, the chat does not show them; the list is in the bot's profile.
 - **One waiting list.** The queue panel now shows which routines and tasks are waiting for a bot; you can remove them, and retry a failed turn from the same message. The app also picks up forgotten queues and closes a task whose turn broke off.
 - **Done and failure do not rush to the phone.** An approval and a question arrive at once, while "task done" and "failure" wait 45 seconds and come only if the person did not look at that bot's chat on the PC: what was seen on screen is not repeated on the phone, and a dropped push does not spend the earlier rate limits.
 - **Background work.** A bot can hand a long job to a hidden helper and go straight back to the conversation: the chat shows an "In the background" line with a Stop button, and the result arrives as a message marked "background" with a notification.
