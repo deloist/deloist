@@ -4,6 +4,14 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.5.1] — 2026-12-01
+
+- **Sign-in code from the bot's own mailbox.** When the code email arrives in the bot's own mailbox, the bot fetches the code and types it into the site field — the digits reach neither the chat nor the model. The site is approved with a card, just like a saved-password sign-in.
+- **Memory that expires.** A fact or rule can be saved until a date: after it the entry leaves memory on its own, and the journal's Undo brings it back.
+- **Memory per client.** A note can belong to a client or a conversation partner: it stays out of the everyday prompt, and the bot sees which clients have notes and how many, then opens one client's notes with recall.
+- **The bots' browser stays out of your way.** The bots' browser window no longer pops up over your windows or takes a taskbar button; scrolling in the minimized window no longer freezes input on the site.
+- **Chat history no longer breaks off.** For some bots the history stopped at an external agent's “remembered” step — now it shows in full.
+
 ## [0.5.0] — 2026-12-01
 
 - **Every team tab on the bot screen.** The browser window shows the tabs of all bots in the team, each with the orb
