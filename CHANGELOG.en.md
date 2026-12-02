@@ -4,22 +4,50 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.5.3] — 2026-12-02
+
+### Added
+
+- **Bots write their own extensions.** When a tool is missing, a bot writes a small Node server in its folder and asks to install it: you see a card with the full source (and, for an update, what changed) and decide. An installed extension runs only from a copy checked by the sum of its files, so editing the bot’s folder after your “Install” changes nothing. In “Free hand” mode there is no card, but the install shows in the chat and in the action log. An extension is open only to the team of the bot that installed it (only you can widen that), costs no tokens in every turn, and starts only when a bot opens it; after 5 minutes without use the process stops. Manage it in the bot panel’s “Extensions” tab and in Settings → Agents and connections → Extensions: source, secrets, scope, “Turn off”, “Delete”. An extension is not isolated and runs with your rights: install only what you have read.
+- **Bots can drive an Android phone.** Over USB or Wi-Fi (through adb) a bot sees the screen (numbered elements or a screenshot), taps, scrolls, types, presses buttons, and opens apps and pages. In every conversation the bot first asks with a card, separately for looking at the screen and for controlling the phone. “Always” is not offered. Bots never type passwords, never get past the lock screen and never open calls or SMS. While a bot works the screen stays on while charging and the setting is restored afterwards. Russian text goes through the ADBKeyBoard keyboard when it is installed on the phone. The phone needs “USB debugging”; `adb` is looked up in PATH, the Android SDK and the winget package `Google.PlatformTools`.
+- **Bots on Instagram.** In its own browser a bot reads a post and its comments, searches posts by tag or word, looks at a profile and notifications, measures replies to its own comments and writes a comment. Every comment goes out only after your card, and a retry never posts a duplicate. The daily limit and the pause between comments are counted by the app.
+
+### Changed
+
+- **“Tomorrow at 10” means 10:00 in Russian phrases.** An hour without minutes counts as a time when the phrase also has a date or a repeat (“завтра в 10 позвонить”, “каждый день в 9”) or the hour ends the phrase. “в 5 минут” and “в 2 раза” stay numbers. So the “Remind me” button now shows up on an everyday phrase, without typing “10:00”.
+- **The approval card shows what exactly you approve.** It used to show only the button label. Now it shows the dialog text and the values of nearby fields. Passwords, card data, codes and keys never reach the card.
+- **External agents (Claude, Codex, Gemini and others) get all Deloist tools.** The agent sees the core tools right away, and finds and calls the rest, including extensions, through `bridge_tools` and `bridge_call`, without bloating every turn.
+- **A bot keeps its own keys in the secret store**, not in a `.env` file in its folder. If a bot still asks to open a key file, the card names that file.
+- **The “Working” line in the feed:** the live pixels sit left of the label and show the current step again; four new patterns were added.
+
+### Fixed
+
+- A finished turn no longer leaves an empty “Turn finished.” bubble with a blinking cursor in the chat.
+- Bot screen: while the preview card is open the chat shifts aside instead of hiding under it. Bot orbs on the tabs are larger. While you hold control, frames arrive without delay.
 ## [0.5.2] — 2026-12-02
 
-- **Notion, Linear, Sentry and GitHub in the apps catalog.** Notion, Linear and Sentry connect by signing in on the service's site in your browser, GitHub with a personal access token. The bot shows you every call, and catalog services now have logos.
-- **X queue, limits, notifications and account health for bots.** A bot can schedule a post or reply (`browser_x_queue_post`): the queue lives on disk and survives a restart, and at the due time the app opens X itself and shows you a card with the text — nothing goes out without your “yes”. A slot missed by more than 12 hours is not published. Limits (`browser_x_budget`) are counted by the app, not by a routine reading its own text: posts and replies per 24 hours, all publications per hour, a gap between them; they change only through your “was / will be” card, and when a limit is used up the publication is refused before the card and says when it frees up. `browser_x_notifications` gathers mentions, replies and new followers in one call (optionally only from watched accounts), and `browser_x_health` checks that the bot is signed in to X and that there is no captcha, account-verification request or restriction: whatever it finds is shown to you, not bypassed. The queue has no media yet.
-- **Gemini for bots with just one key.** Settings has a “Gemini API CLI” row: one click downloads Google's official client (experimental) and verifies its checksum. Bots then get images, voiceovers, transcripts, PDF and file analysis, and long background research. The bot asks for the key with a secret card (or the Google AI Studio key from Settings is used); it goes only to the client and is never shown. Paid calls ask permission according to the bot's mode.
-- **Signing in to Deloist is now the first step.** After choosing the language the app asks you to sign in: by email, or with VK and Yandex in the Russian interface. Right after sign-in Deloist becomes the default model, so your bot works without setup, and you can connect your own models as the next step. If you never signed in before, you will see the sign-in at your next start.
-- **MCP tools on demand.** Large tool sets no longer take up every turn: the bot sees a short list, opens the description it needs and calls the tool itself. The set stays the same from turn to turn, so the model keeps its prompt cache.
-- **“Connect” for catalog apps now works.** In the released program the button answered that connecting would arrive later. Now an app (YooKassa for now) connects: an “Allow” card, the key is stored encrypted and goes only to the service address, and “Check” lists the tools. The bot shows you every call of these tools before it runs.
-- **Git in one click.** If the computer has no git, the app downloads the official MinGit build once on your click and uses it itself: the folder history works without installing git. The download is checked against its checksum.
-- **Git and Node.js in one click, offered at first start.** In the first chat with the main bot (and once after the update for people already using the app) the program explains why Git and Node.js are needed and installs whatever is missing on the “Install” button. “Not now” closes the offer for good. The “Git” and “Node.js” rows in Settings stay, so you can install later.
-- **The bot's folder history, turn by turn.** The bot sees what each turn added, changed or deleted in its folder and, when you ask, puts any file back as it was before that turn. Snapshots live outside the folder; without git the history is simply off.
-- **Computer sleep no longer ends a turn.** After a laptop woke up, a bot on an agent (Claude, Codex and others) got “The agent was silent for 20 minutes — the turn was stopped.” Sleep time no longer counts as silence.
+### Added
+
+- **Signing in to Deloist is the first step.** After choosing the language the app asks you to sign in: by email, or with VK and Yandex in the Russian interface. Right after sign-in bots work on the Deloist model with no setup, and your own models connect in the next step. If you never signed in before, you will see the sign-in at the next start.
+- **“Remind me” right from the message box.** When a phrase has a date with a time or a repeat (“tomorrow at 10:00 call Ivan”), a “Remind me” button appears next to the date chips. It sets a Windows reminder, and the message still goes to the bot as usual.
+- **Git and Node.js in one click.** In the first chat the main bot explains why they are needed and installs what is missing with the “Install” button; “Not now” closes the offer for good. Git comes as the official MinGit build with a checksum check. You can also install them later in Settings.
+- **Bots on X: queue, limits, notifications.** A post or reply can be scheduled: when it is due, the app shows you a card with the text, and nothing goes out without your “yes”. Posting limits are counted by the app and can only be changed through your card. Mentions, replies and new followers come in one call, and the account check reports a captcha or restrictions instead of working around them.
+- **Gemini for bots with just one key.** The “Gemini API CLI” row in Settings installs Google's official client. Bots get images, voiceovers, transcripts of recordings, PDF reading and long research in the background; paid calls ask for permission.
+- **Notion, Linear, Sentry and GitHub in the apps catalog.** The first three connect by signing in on the service's site, GitHub with a personal access token. The bot shows you every call to their tools first.
+- **The bot's folder history, turn by turn.** The bot sees what each turn changed in its folder and, when you ask, restores a file the way it was before that turn.
+
+### Changed
+
+- **A new team starts with choosing the model.** First you pick the orchestrator model — the same cards as in “New bot”. The ready-made questions are gone: the orchestrator asks its own, with cards that carry answer options and a field for your own answer.
+- **Date chips sit in the bottom row of the box.** The message box no longer jumps when a date appears in the phrase.
+- **A question between bots is a question, not a task.** The recipient sees it as “Question from”, and the asker gets the answer itself, not “Run finished”.
+- **MCP tools on demand.** Large tool sets no longer take up every turn: the bot opens the description it needs itself, and model replies keep their cache.
+
+### Fixed
+
+- **Computer sleep no longer ends a turn.** After a laptop woke up, a bot on an agent (Claude, Codex and others) used to get “The agent was silent for 20 minutes — turn stopped”.
+- **“Connect” for catalog apps works.** The button used to say connecting would arrive later. Now YooKassa connects through an “Allow” card, and the key is stored encrypted.
 - **The bot's browser is muted.** A video the bot opens for a task no longer plays out loud.
-- **A question between bots is a question, not a task.** The recipient sees it as “Question from”, with no request to report what was done. The bot that asked gets the answer itself, not “Run finished” (this happened with Codex).
-- **A new team starts with choosing the model.** First you pick the orchestrator model — the same cards as in “New bot”, and from then on the model is shown by its name. The ready-made questions are gone: the orchestrator asks its own, with cards that carry answer options and a field for your own answer.
-- **“Remind me” right from the message box.** When a phrase has a date with a time or a repeat (“tomorrow at 10:00 call Ivan”), a quiet “Remind me” button appears next to the date chips: it sets a Windows reminder, and the message still goes to the bot as usual. The date chips now sit in the bottom row of the box, so the field no longer jumps when they appear.
 
 ## [0.5.1] — 2026-12-01
 

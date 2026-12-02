@@ -150,6 +150,7 @@ jni 0.21.1 | MIT/Apache-2.0 | Josh Chase <josh@prevoty.com> | https://github.com
 jni-sys 0.3.1 | MIT OR Apache-2.0 | Steven Fackler <sfackler@gmail.com> | https://github.com/jni-rs/jni-sys
 jni-sys 0.4.1 | MIT OR Apache-2.0 | Steven Fackler <sfackler@gmail.com>, Robert Bragg <robert@sixbynine.org> | https://github.com/jni-rs/jni-sys
 jni-sys-macros 0.4.1 | MIT OR Apache-2.0 | Robert Bragg <robert@sixbynine.org> | https://github.com/jni-rs/jni-sys
+jpeg-encoder 0.7.1 | (MIT OR Apache-2.0) AND IJG | Volker Ströbel <volkerstroebel@mysurdity.de> | https://github.com/vstroebel/jpeg-encoder
 js-sys 0.3.107 | MIT OR Apache-2.0 | The wasm-bindgen Developers | https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys
 keyboard-types 0.7.0 | MIT OR Apache-2.0 | Pyfisch <pyfisch@posteo.org> | https://github.com/pyfisch/keyboard-types
 kuchikiki 0.8.8-speedreader | MIT | Brave Authors, Ralph Giles <rgiles@brave.com>, Simon Sapin <simon.sapin@exyr.org> | https://github.com/brave/kuchikiki
