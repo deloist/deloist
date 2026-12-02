@@ -4,6 +4,26 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.5.4] — 2026-12-03
+
+### Added
+
+- **A bot no longer goes in circles.** When a bot calls the same tool a third time with the same result, Deloist skips the call and tells it to move on; the run shows “Repeat skipped”. After the fifth skip the run stops and waits for you. For external agents (Claude Code, Codex, Gemini) the run stops when one step repeats eight times with the same result.
+
+- **Signed out of an agent account — one notice, and bots continue after sign-in.** When Claude Code, Codex or Grok is signed out of an account, Windows sends one notice per account with the number of bots waiting. Bots that stopped on it wait in a pause (the first one has a “Needs you” card) and continue on their own once the account is signed in again; the run shows “Signed in again — continuing”.
+
+### Changed
+
+- **An interrupted action is not repeated blindly.** A timeout or dropped connection on a step with an outside effect (an email, a send, a write) is now reported as “Outcome unknown”: the bot first checks whether it went through, then decides whether to repeat. After a restart such a step does not repeat on its own.
+
+- **The “Work log” feed is easier to read.** Every step has a thin one-colour icon on the left that matches what it does (click, reading a page, search, file, command, memory, task, phone and so on); steps on a website get the service’s colour logo (Facebook, X, YouTube…) before the name and a clock before the time. Instead of the words “done” and “error” the right side shows a check or a cross (the word stays in the tooltip); “waiting for your decision” is still spelled out.
+
+- **MCP servers connect on demand.** Any enabled MCP server (a local program or an address, including ones from the catalog) does not start until a bot opens its set or calls a tool, and it stops after a few minutes without calls. Each turn shows the bot one “Tool sets on request” line instead of the schemas of all tools; the app remembers the tool list on disk and drops it when the server’s settings change. The MCP servers screen in Settings now says “Connects on request”.
+
+### Fixed
+
+- **Keys and tokens are hidden in logs by their shape.** GitHub, GitLab, Google and Yandex keys, JWT tokens, passwords in URLs and private-key blocks are removed from command output, agent steps, the run journal and memory. Old records are cleaned once at start. Git commit hashes and UUIDs are left alone, and `DELOIST_*` variables no longer reach the environment of commands and agents.
+
 ## [0.5.3] — 2026-12-02
 
 ### Added
