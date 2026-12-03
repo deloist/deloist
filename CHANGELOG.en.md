@@ -4,6 +4,60 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.5.5] — 2026-12-03
+
+### Added
+
+- **Helpers on cheaper models — the bot saves.** The bot hands simple work (finding, reading, extracting) to a helper on a lighter model of the same line — Haiku or Sonnet for Claude, GLM Flash for Z.ai, likewise DeepSeek, OpenAI, GigaChat and external agents — and checks the result itself. A helper never has more rights than its bot. The turn feed shows a "Helper" row; a click opens its live steps with a "Stop" button. Turn it off in the bot card: "Save: hand simple work to helpers".
+
+- **Models for the levels update themselves.** "Strong", "standard" and "fast" come from your connection's model list, re-checked daily: a new version is picked up without an app update. Never from free to paid without you, never over a model you picked by hand.
+
+- **All Deloist subscription models in the picker.** The list comes from the site with a description, price per million tokens and search; filters like "Understands images" or "Reads files" keep only what you need. Works offline from a saved copy.
+
+- **Images through the Deloist subscription.** Without your own image service, bots draw through the subscription. A new "Image settings" panel above the chat sets the model, aspect ratio, resolution, format, seed and more, per bot.
+
+- **Bot help: which model for which role** — orchestrator, code, writing, research, mail, bulk tasks; the rule is "the cheapest one that copes".
+
+- **The bot's cursor on its screen.** An arrow shows where the bot clicks or scrolls, with a label of what it is doing right now. Typed text and passwords never appear in it.
+
+- **The main bot can change a teammate's model** with a "Model: was → will be" card; in "Free hand" mode a model-only change applies at once.
+
+- **Reply suggestions under the answer.** 2–5 buttons the bot proposes at the end of its turn; a press sends it as your message, Tab presses the first. Your own permanent "Quick replies" live in the bot's settings. Telegram shows them too.
+
+- **Higgsfield: photos and videos with any of its models.** Sign in once on the Higgsfield site, and bots generate on your account's credits and bring the result into the chat. A skill helps pick the model and aspect ratio.
+
+- **Site passwords inside Deloist.** Settings → Password manager → "Deloist passwords": stored encrypted on this computer only. The bot signs in with them through a card; the app types the password, the model never sees it.
+
+### Changed
+
+- **Gemini and Claude subscription limits last several times longer.** A session over 200k tokens restarts with a recap; routines, team tasks and reminders run in their own short sessions. Claude Code bots no longer load your `~/.claude` settings or unneeded built-ins: each request is half as heavy (46k → 23k tokens).
+
+- **The program sets the memory compaction threshold** — the slider is gone; history stays within about 40k tokens.
+
+- **No extra request at the end of a run** when a routine ends with an answer but without `finish_turn`.
+
+- **The bot screen is bigger, with no black bars**; "Open native browser window" is now an icon in the header.
+
+- **The "Gemini CLI" card is gone.** Google moved personal accounts to Antigravity on June 18, 2026; bots on Gemini CLI move to "Gemini" on their own.
+
+### Fixed
+
+- **Codex bots ask with cards again after a restart.** A resumed session opened in Codex's "Auto review" mode: the bot wrote to its folder without cards, and every risky action was checked by a separate Codex model, 22–57k tokens per check, about 6 million a week.
+
+- **Codex bots no longer get the person's own `~/.codex`** — their MCP servers (Photoshop, Blender, GitHub, computer use…), plugins and ChatGPT apps. The bot has only Deloist's tools.
+
+- **A key entered in a bot's card now reaches the service for Gemini, Claude Code and Codex bots** — they used to send a placeholder. The first time a key goes to a new site, a card names the key and the address.
+
+- **Gemini limits are visible again** in the rings.
+
+- **Thinking level for Gemini** appears in the chat model picker.
+
+- **Bots can again remember notes with file paths** — a path was mistaken for a key.
+
+- **A clear error when a bot leaves out a required field** in `bridge_call`.
+
+- **A one-time routine accepts ISO time** in `once_at`.
+
 ## [0.5.4] — 2026-12-03
 
 ### Added
