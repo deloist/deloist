@@ -4,6 +4,37 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.5.6] — 2026-12-04
+
+### Added
+
+- **Video and music through Gemini.** Bots make clips and music, and draw pictures from references or edit their previous version, with format, size and model to choose. Gemini voice-over does a two-voice dialogue and picks the language; deep research can be stopped.
+- **Big files in Gemini analysis.** Video, audio and PDFs over 14 MB upload by themselves, no manual cutting.
+- **An exact-size picture in one call.** Bots export PNG or JPG in the right proportions and size (crop or padding) without scripts.
+- **Several files to several bots at once.** One call instead of ten; an identical file isn't duplicated as a "-2" copy.
+- **Queries over CSV tables.** A bot finds rows by text and date and takes the last ones without reading the whole log.
+- **Pictures made by Codex bots are saved to their folder** and shown in the chat with a preview — every one, even from a long series.
+- **Real token usage of agents** (Codex and others) shows in Usage; it still doesn't count toward limits.
+- **Time in browser answers.** A bot knows the current time with its time zone and doesn't spend a step on the clock.
+
+### Changed
+
+- **Each bot gets the tools of its own work.** X and Instagram tools only for bots about them, the browser up front only for bots that work in a browser. Less clutter in every model call (about 3k tokens per call for bots without a browser), and needed tools no longer get lost.
+- **A bot's hints name only what it has** and say how to call it. Agent bots (Claude, Codex, Antigravity) got skills, pictures and Gemini tools.
+
+### Fixed
+
+- **Bots type into X, Instagram and Reddit fields again:** the text arrives whole and in order, and a clip goes into the post window instead of the avatar change. If a site doesn't accept the input, the bot gets a clear error at once.
+- **A bot sees whether it's waiting for the person and for how long,** and knows when the person has answered. A screenshot of an animated page no longer fails on the first try, and the answer to a navigation names the page requests that failed.
+- **A long task after an internet drop** waits for the connection up to 9 hours and continues where it stopped instead of starting over.
+- **A routine paused because an account signed out** runs again by itself once the sign-in is back.
+- **A bot writes its takeaways into memory again** after a task: the write no longer hangs for a minute.
+- **An unknown model no longer breaks a bot:** saving it is refused, and an already saved one runs the turn on a working model with a log line. A continued session switches to the bot's new model.
+- **Gemini bots:** thinking models no longer answer 400 after a restart or in long conversations, the bot gets the chosen reasoning effort, and Gemini 4 models are split into levels correctly.
+- **An agent bot's turn cut by the agent's limit** no longer looks finished: it waits for you, and Continue knows what's done. Routine summaries aren't lost if the agent dies before answering; new tools reach the bot right after a role change.
+- **Gemini over the API:** answers to parallel calls don't get mixed up, an unsupported reasoning level becomes the nearest one, and bots on AI Studio's OpenAI-compatible address no longer fail on the second step.
+- **Codex bots** know that image generation takes at most 5 references.
+
 ## [0.5.5] — 2026-12-03
 
 ### Added
