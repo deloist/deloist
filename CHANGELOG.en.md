@@ -4,6 +4,29 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.5.7] — 2026-12-05
+
+### Added
+
+- **Next steps as a numbered list, and the recommended one runs by itself.** When an answer has follow-ups, the bot puts three steps under it; the first is marked "Recommended". Click a step, type its number ("2") or say it ("second"). After 10 seconds the recommended step runs by itself unless you pick one, start typing or turn on the mic; the answer to that step does not go on by itself. Turn it off with the "Auto-step" switch under the input, per bot.
+- **A top-up bonus and a custom amount.** The balance window is rebuilt: tiles from 500 to 20,000 ₽ and a field for any amount from 100 to 100,000 ₽. From 2,000 ₽ you get 5% on top, from 5,000 ₽ 10%, from 20,000 ₽ 15%. The window shows right away how much lands on the balance. The bonus is shown on its own line, is spent first and cannot be refunded.
+- **"Send now" for bots on Claude Code, Codex and other agents.** You can send a correction from the queue while the bot works: Claude Code and Codex take it right into the running turn, and the bot carries on with it. An agent that can't do that finishes the current step, stops, and gets the message at once as the next turn in the same conversation; the button's tooltip says so up front.
+- **File search in the bot's files.** The "Files" tab has a search box on top: it searches names across the bot's whole folder and shows on the right which folder each match is in. Click opens the file or folder, Esc clears the search. The file list is denser, so more rows fit on screen.
+- **The "Servers over SSH" Deloist skill works on its own, no install.** As soon as a bot goes to a server or you ask about a server, the app points it to the skill, and the bot reads it once per conversation. The work line shows "Deloist skill: Servers over SSH". With the skill the bot never hangs on a password prompt, runs long jobs so a dropped connection doesn't kill them, backs up settings before editing and checks the result, and asks you before deleting, rebooting or changing how you log in to the server.
+- **You can see when a bot works on a server.** A command that goes to another computer through `ssh`, `scp`, `sftp` or `rsync` reads "Works on a server" and carries a server icon, both on the step and in the "Work" line at the top.
+
+### Changed
+
+- **Several messages while the bot is busy get one answer.** If you send a bot three messages in a row while it works, it reads them together and answers once instead of once per message. In the window your messages stay separate. Messages from different places (the app window and Telegram), a reply to a specific message, and voice versus text still go as their own turns, so the answer goes back where you asked. "Retry" after an error puts every message of the failed turn back in the queue.
+- **Skills as an index, like Codex.** Each turn a bot gets only the names and descriptions of its skills and reads the one it needs once; what it read stays in the conversation. Turns with several skills cost less, and the work shows which skill the bot opened.
+- **The account lives in settings.** Name, sign-out, data download and account deletion are now in the "Account" settings section, the desktop shortcut is in "General". The balance window keeps only what is about money: top-up, refund and prices.
+- **A bot's rules and memory live in one file.** The rules from you are now the first section of `memory.md` instead of a separate `brain.md`: one field in the Memory tab. They still change only with your consent: the bot proposes a rule on a card, and an edit that skips the card is rolled back. Rules from `brain.md` move over by themselves; the old file stays next to it as `brain.md.old`.
+- **A bot's own memory holds up to 20,000 characters instead of 8,000.** Each turn still gets only the rules, the "Всегда" section and entry titles, so turns cost no more.
+
+### Fixed
+
+- **The memory character counter in a narrow panel** no longer breaks into a column of two letters: the buttons move to the next line.
+
 ## [0.5.6] — 2026-12-04
 
 ### Added
