@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "skill.mp-ozon-fbo-supply",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Поставка Ozon FBO",
+    "en": "Ozon FBO supply"
+  },
+  "summary": {
+    "ru": "Заявка на поставку Ozon FBO: план по скорости продаж, черновик, заявка, грузоместа и таймслот.",
+    "en": "Ozon FBO supply request: plan from sales speed, draft, request, cargo places and time slot."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "request_secret",
+      "ask_user",
+      "write_file",
+      "read_file",
+      "csv_append",
+      "csv_query"
+    ],
+    "triggers": {
+      "ru": [
+        "поставка на озон",
+        "поставку на озон",
+        "поставка ozon",
+        "заявка на поставку озон",
+        "заявку на поставку озон",
+        "пополни fbo",
+        "пополнить fbo",
+        "грузоместа озон",
+        "таймслот озон"
+      ],
+      "en": [
+        "ozon fbo supply",
+        "ozon supply request",
+        "supply to ozon",
+        "ozon cargo places",
+        "ozon timeslot",
+        "replenish ozon fbo"
+      ]
+    },
+    "body": "Keys via request_secret: OZON_CLIENT_ID, OZON_API_KEY (api-seller.ozon.ru, headers Client-Id/Api-Key); use {{secret:NAME}}. JSON bodies: write_file + curl -d @body.json; big replies to files. Ozon FBO supply. Creating requests needs ask_user.\nPlan: daily demand = 30-day sales / 30, FBS included (POST /v4/posting/fbs/list limit<=100 cursor, filter.statuses list, /v3/posting/fbo/list). Divide by the FULL window, not days-in-stock (FBS-heavy items have empty FBO stock, days-in-stock 1, monthly sales read as daily: 20x too much). Need = ceil(daily*cover days) - FBO stock (POST /v4/product/info/stocks) - in transit (active: /v3/supply-order/list, /get).\nClusters: POST /v1/cluster/list {cluster_type:\"CLUSTER_TYPE_OZON\"}. Demand once per sku, split over top N clusters by sales share (largest remainder); per-cluster ceil turns fractions into 1 unit everywhere. Slow sellers: 2-3 clusters.\nDraft: POST /v1/draft/multi-cluster/create {clusters_info:[{macrolocal_cluster_id,items:[{sku,quantity}]}],delivery_info:{type:2,seller_warehouse_id},deletion_sku_mode:1,type:\"CREATE_TYPE_DIRECT\"|\"CREATE_TYPE_CROSSDOCK\"}; poll /v2/draft/create/info {draft_id} to SUCCESS/FAILED. One restricted sku (SKU_IS_RESTRICTED) fails the whole draft: drop it, recreate. One per cluster.\nRequest: POST /v2/draft/supply/create {draft_id,supply_type,selected_cluster_warehouses:[{macrolocal_cluster_id,supply_warehouse_id:<bundle_id of create/info>}]}, then POST /v2/draft/supply/create/status -> order_id (DATA_FILLING). Slot: POST /v2/draft/timeslot/info (+date_from/date_to), pass it to supply/create or book in the cabinet. TOTAL_VOLUME_IN_LITRES_INVALID: split per cluster (~300 units).\nCargo: POST /v3/supply-order/get {order_ids} -> supplies[].bundle_id; /v1/supply-order/bundle {bundle_ids,limit:100,last_id} -> items; /v1/cargoes/create {supply_id,delete_current_version:true,cargoes:[{key:\"<uuid>\",value:{type:\"BOX\",items:[{barcode,quantity}]}}]}; verify /v1/cargoes/rules/get {supply_ids}."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

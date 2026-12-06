@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "skill.mp-sales-report",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Отчёт по продажам и прибыли",
+    "en": "Sales and profit report"
+  },
+  "summary": {
+    "ru": "Собирает продажи и прибыль за период по артикулам, площадкам и неделям и объясняет, что выросло и упало.",
+    "en": "Builds a sales and profit report for a period by article, marketplace and week and explains what grew or fell."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "request_secret",
+      "ask_user",
+      "write_file",
+      "read_file",
+      "csv_append",
+      "csv_query"
+    ],
+    "triggers": {
+      "ru": [
+        "отчёт по продажам",
+        "отчет по продажам",
+        "отчёт по прибыли",
+        "отчет по прибыли",
+        "продажи за неделю",
+        "продажи за месяц",
+        "что упало в продажах"
+      ],
+      "en": [
+        "sales report",
+        "profit report",
+        "weekly sales",
+        "sales by article",
+        "what dropped in sales"
+      ]
+    },
+    "body": "Sales and profit by article, week and marketplace.\nKeys: request_secret WB_API_TOKEN (needs Finance scope), OZON_CLIENT_ID, OZON_API_KEY. Bodies via write_file + -d @body.json; raw data to files, aggregate with csv_query.\nWB: POST https://finance-api.wildberries.ru/api/finance/v1/sales-reports/detailed {\"dateFrom\",\"dateTo\",\"limit\":100000,\"rrdid\":0}. Response is a bare array; next page: rrdid = last row rrdId, until empty. Limit 1 request/min (429: wait 65 s). Money fields are strings. Fields: saleDt, vendorCode, nmId, quantity, retailPriceWithDisc, forPay, deliveryService, rebillLogisticCost, paidAcceptance, penalty, deduction. Rules that check out against the cabinet: day = saleDt (not rrDate); revenue = retailPriceWithDisc*quantity; commission with acquiring = revenue - forPay; logistics = deliveryService + rebillLogisticCost + paidAcceptance; penalties = penalty + deduction. Rows without vendorCode (storage, reimbursements, ad deductions) are account-level: show them as a separate line, never spread silently. Use closed Monday-Sunday weeks.\nOzon: the old /v3/finance/transaction/list is dead. POST /v1/finance/accrual/by-day {\"date\":\"YYYY-MM-DD\",\"last_id\":\"..\"} one day per call, pause 0.3 s (per-second 429). Names of accrual types: POST /v1/finance/accrual/types. Units: POST /v1/finance/accrual/postings {\"posting_numbers\":[<=200]}, rows with type_id 69 carry quantity. Storage and promotion accruals have no article: account-level. Customer-paid price: POST /v1/finance/realization/by-day {\"day\",\"month\",\"year\"} (only last ~32 days; today answers 404). /v1/analytics/data still works only for ordered_units and revenue; other metrics fail with \"deprecated\".\nProfit needs cost price: ask_user once for cost per article (csv), keep it in a file. Comparing periods: equal length, same weekdays. For each mover list drivers: units, price, returns, ads, logistics, stock-outs. Mark which numbers are estimates."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

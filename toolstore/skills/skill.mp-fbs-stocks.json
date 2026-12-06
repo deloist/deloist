@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "skill.mp-fbs-stocks",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Остатки FBS по списку",
+    "en": "FBS stocks from a list"
+  },
+  "summary": {
+    "ru": "Проставляет или обнуляет остатки FBS на своих складах Ozon и WB по списку артикулов.",
+    "en": "Sets or zeroes FBS stocks on your own Ozon and WB warehouses from an article list."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "request_secret",
+      "ask_user",
+      "write_file",
+      "read_file",
+      "csv_append",
+      "csv_query"
+    ],
+    "triggers": {
+      "ru": [
+        "остатки fbs",
+        "остатки фбс",
+        "обнули остатки",
+        "обнулить остатки",
+        "проставь остатки",
+        "проставить остатки",
+        "выстави остатки",
+        "остатки по списку артикулов"
+      ],
+      "en": [
+        "fbs stocks",
+        "zero stocks",
+        "set stocks from list",
+        "zero out stock",
+        "update fbs stock",
+        "set stock for articles"
+      ]
+    },
+    "body": "Keys (request_secret): OZON_CLIENT_ID + OZON_API_KEY (headers Client-Id, Api-Key; api-seller.ozon.ru), WB_API_TOKEN (Authorization, no Bearer). JSON via write_file + curl -d @body.json; big replies to files. FBS stock write. Build csv (article, barcode/offer_id, target) and ask_user with counts BEFORE writing.\nOzon: POST /v2/warehouse/list (v1 dead). Write POST /v2/products/stocks {stocks:[{offer_id,product_id,warehouse_id,stock}]}, <=100; per-row updated/errors (PRODUCT_IS_NOT_CREATED = card unfinished). Verify by POST /v4/product/info/stocks {filter:{offer_id:[..],visibility:\"ALL\"},limit:1000} (type \"fbs\"), not by the write reply. Match articles ignoring case (catalogs mix \"AB5\"/\"ab5\") but send the original spelling.\nWB: GET marketplace-api.wildberries.ru/api/v3/warehouses (use the FBS one; a DBS warehouse answers 404). Write PUT /api/v3/stocks/{warehouseId} {stocks:[{sku:\"<barcode>\",amount:N}]}, <=1000, 204. sku = barcode, not nmID/article. Read POST /api/v3/stocks/{warehouseId} {skus:[..]}: stale 10-60 s after a write, verify after ~60 s. 409 for a sku not on that warehouse is normal.\nZeroing: send 0 to ALL seller warehouses (stock may sit on any) and all card statuses. WB trash keeps stock and orders: zero first.\n\"Only these articles in stock\" = set the list AND zero everyone else with stock > 0; verify with \"outside the list but stock > 0\".\nFBO stock is not editable by the seller. Report per marketplace: sent, accepted, rejected, still different after re-read."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

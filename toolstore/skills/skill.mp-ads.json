@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "skill.mp-ads",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Реклама на WB и Ozon",
+    "en": "Advertising on WB and Ozon"
+  },
+  "summary": {
+    "ru": "Смотрит ставки, бюджеты и ДРР рекламных кампаний и ставит на паузу те, где реклама дороже маржи.",
+    "en": "Reviews bids, budgets and ad cost share (DRR) of campaigns and pauses those where ads cost more than the margin."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "request_secret",
+      "ask_user",
+      "write_file",
+      "csv_append",
+      "csv_query",
+      "browser_nav",
+      "browser_page",
+      "browser_human"
+    ],
+    "triggers": {
+      "ru": [
+        "рекламные кампании",
+        "рекламная кампания",
+        "ставки в рекламе",
+        "ставки рекламы",
+        "слив бюджета рекламы",
+        "рекламный бюджет",
+        "рекламу на вб",
+        "рекламу на озон",
+        "реклама вб",
+        "реклама озон"
+      ],
+      "en": [
+        "ad campaigns",
+        "advertising campaign",
+        "ad bids",
+        "ad budget",
+        "drr",
+        "pause campaigns",
+        "ads on wildberries",
+        "ads on ozon"
+      ]
+    },
+    "body": "Ads on Wildberries (WB) and Ozon. DRR = ad spend / revenue of the same articles and period; compare it with the margin of each article, not with a fixed number.\nKey: request_secret WB_API_TOKEN (Promotion scope; host advert-api.wildberries.ru). Bodies via write_file + -d @body.json.\nWB read:\n- GET /adv/v1/promotion/count: campaigns by type and status. Details: GET /api/advert/v3/adverts (new since 09.11.2026) or POST /adv/v1/promotion/adverts with up to 50 ids.\n- Spend per article: GET /adv/v3/fullstats?ids=<csv>&beginDate=YYYY-MM-DD&endDate=YYYY-MM-DD, max 100 ids, max 31 days, about 1 request/min. The old POST /adv/v2/fullstats returns 404. Per-article rows are under days[].apps[].nms[] (key nms, not nm): nmId, sum, views, clicks; no vendorCode, map nmId yourself.\n- Spend list: GET /adv/v1/upd?from=&to=. Budgets: POST /api/advert/v2/budget (the old GET /adv/v1/budget is switched off).\nWB write (bid, pause, start, top-up): take the current methods and parameters from the Promotion section of dev.wildberries.ru before the first call; do not guess them.\nRevenue per article for DRR: orders for the same days (statistics or the sales-report skill logic). Margin per article: ask_user once for cost price and commission, keep in a file.\nOzon: advertising runs on a separate Performance API key pair, not the seller key. Ask for it with request_secret (OZON_PERF_CLIENT_ID, OZON_PERF_SECRET); if the person has none, use the cabinet with browser_*. The account total of ad charges is visible without it in Seller API accruals: POST /v1/finance/accrual/by-day, promotion types have no article (account-level).\nTable before any change: campaign, spend, revenue, DRR, margin, proposed action (pause / lower bid / raise bid / leave). Pausing and bid or budget changes need ask_user approval of that exact table. After the write re-read campaign status and bid, and report what really changed. Never top up a budget without a named amount from the person."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

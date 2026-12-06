@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "skill.mp-wb-penalties",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Штрафы и удержания WB",
+    "en": "WB penalties and deductions"
+  },
+  "summary": {
+    "ru": "Разбирает штрафы, удержания и пересчёты логистики в еженедельном отчёте WB и показывает, что можно оспорить.",
+    "en": "Breaks down fines, deductions and logistics recalculations in the weekly WB report and shows what can be disputed."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "request_secret",
+      "ask_user",
+      "write_file",
+      "read_file",
+      "csv_query",
+      "browser_nav",
+      "browser_page",
+      "browser_human"
+    ],
+    "triggers": {
+      "ru": [
+        "штраф вб",
+        "штрафы вб",
+        "штрафы wb",
+        "штрафы вайлдберриз",
+        "удержания вб",
+        "удержания wb",
+        "удержание вб",
+        "пересчёт логистики",
+        "пересчет логистики",
+        "оспорить штраф"
+      ],
+      "en": [
+        "wb penalties",
+        "wb fines",
+        "wildberries fines",
+        "wb deductions",
+        "logistics recalculation",
+        "dispute fine"
+      ]
+    },
+    "body": "Wildberries (WB) penalties and deductions from the weekly realization report.\nKey: request_secret WB_API_TOKEN (Finance scope for the report, Analytics scope for the lists below). Bodies via write_file + -d @body.json; save responses to files, analyse with csv_query.\nReport: POST https://finance-api.wildberries.ru/api/finance/v1/sales-reports/detailed {\"dateFrom\",\"dateTo\",\"limit\":100000,\"rrdid\":0}; next page rrdid = last rrdId; 1 request/min (429: wait 65 s). Money fields are strings. Rows with penalty or deduction not zero are fines/deductions (they never share one row). Deductions without vendorCode are account-level, often a promotion service charge, not a fine: label separately. Logistics = deliveryService + rebillLogisticCost; handling = paidAcceptance.\nReason lists (GET https://seller-analytics-api.wildberries.ru, dateFrom/dateTo, up to 31 days):\n- /api/v1/analytics/antifraud-details: deductions for self-purchases\n- /api/v1/analytics/incorrect-attachments: deductions for item substitution\n- /api/v1/analytics/goods-labeling: fines for missing marking\n- /api/v1/analytics/characteristics-change: deductions for changed characteristics\n- /api/v1/analytics/acceptance-report: paid acceptance; /api/v1/analytics/goods-return: returns to seller\nMatch each fine to an article and reason by nmId and date. Logistics recalculation check: compare the dimensions on the card (content API cards/list, field dimensions) with what the charge implies; a mismatch in the card is the seller side, a correct card is a dispute candidate.\nOutput table: article, date, amount, reason, evidence the person has (packing video, marking codes, supply document), dispute chance (high/medium/low). Never state appeal deadlines from memory: send the person to the current cabinet rules.\nThere is no API to file a dispute: draft the text and evidence list, and file it in the seller cabinet with browser_* only after ask_user approval (person logs in via browser_human)."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}
