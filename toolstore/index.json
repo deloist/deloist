@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "serial": 9,
+  "serial": 10,
   "items": [
     {
       "id": "skill.mp-ads",
@@ -144,6 +144,43 @@
       },
       "path": "skills/skill.mp-bulk-prices.json",
       "hash": "4e49a682f06250a5eb9863e1d6afdb3e15bed514d5191fa345b07b6f6e36b774"
+    },
+    {
+      "id": "skill.mp-buyer-chats",
+      "version": "1.0.0",
+      "title": {
+        "ru": "Чаты с покупателями Ozon и WB",
+        "en": "Buyer chats on Ozon and WB"
+      },
+      "summary": {
+        "ru": "Читает чаты с покупателями, готовит ответы и отправляет их после вашего одобрения.",
+        "en": "Reads buyer chats, drafts replies and sends them after your approval."
+      },
+      "triggers": {
+        "ru": [
+          "чат с покупателем",
+          "чаты с покупателями",
+          "чат покупателя",
+          "чаты покупателей",
+          "сообщения покупателей",
+          "сообщение покупателю",
+          "чат на озон",
+          "чат на вб",
+          "чат на вайлдберриз"
+        ],
+        "en": [
+          "buyer chat",
+          "buyer chats",
+          "chat with buyer",
+          "messages from buyers",
+          "reply in chat",
+          "ozon chat",
+          "wb chat",
+          "wildberries chat"
+        ]
+      },
+      "path": "skills/skill.mp-buyer-chats.json",
+      "hash": "d224c7f071d854945ed43d292b2039642104717ffbb0d9ba4ed1c88243efe233"
     },
     {
       "id": "skill.mp-buyer-questions",
@@ -323,6 +360,44 @@
       "hash": "8b455886d63645b7d458e7652ead31f4cd26f5eac624e6444198d1b6dbf788b1"
     },
     {
+      "id": "skill.mp-china-landed-cost",
+      "version": "1.0.0",
+      "title": {
+        "ru": "Себестоимость партии из Китая",
+        "en": "Landed cost of a batch from China"
+      },
+      "summary": {
+        "ru": "Считает полную себестоимость единицы товара из Китая по партиям: курс юаня на день оплаты, карго, комиссии.",
+        "en": "Computes the full per-unit cost of goods from China per batch: yuan rate on payment day, cargo and fees."
+      },
+      "triggers": {
+        "ru": [
+          "товар из китая",
+          "товары из китая",
+          "закупка в китае",
+          "закупка из китая",
+          "себестоимость из китая",
+          "себестоимость партии",
+          "курс юаня",
+          "карго из китая",
+          "1688",
+          "юан"
+        ],
+        "en": [
+          "goods from china",
+          "china purchase cost",
+          "landed cost",
+          "batch cost",
+          "yuan rate",
+          "china cargo",
+          "1688",
+          "taobao"
+        ]
+      },
+      "path": "skills/skill.mp-china-landed-cost.json",
+      "hash": "04dedbae3194116b7482598e082f5818f0ff68b403cfedd0712dc1fbb8b57071"
+    },
+    {
       "id": "skill.mp-claims",
       "version": "1.0.0",
       "title": {
@@ -389,6 +464,43 @@
       },
       "path": "skills/skill.mp-competitor-prices.json",
       "hash": "99eb863bf0358e19bafc188e8c635b3e473f2824ee9d07ef7a7e136133bf2f85"
+    },
+    {
+      "id": "skill.mp-conformity-docs",
+      "version": "1.0.0",
+      "title": {
+        "ru": "Декларации и сертификаты для карточек",
+        "en": "Conformity documents for cards"
+      },
+      "summary": {
+        "ru": "Проверяет декларации, сертификаты и отказные письма и привязывает их к карточкам Ozon и WB.",
+        "en": "Checks declarations, certificates and exemption letters and attaches them to Ozon and WB cards."
+      },
+      "triggers": {
+        "ru": [
+          "декларация соответствия",
+          "декларации соответствия",
+          "декларацию соответствия",
+          "сертификат соответствия",
+          "сертификат на товар",
+          "отказное письмо",
+          "отказные письма",
+          "документы на товар",
+          "товары без сертификатов",
+          "разрешительные документы"
+        ],
+        "en": [
+          "declaration of conformity",
+          "certificate of conformity",
+          "conformity documents",
+          "exemption letter",
+          "products without certificates",
+          "permit documents",
+          "rosaccreditation"
+        ]
+      },
+      "path": "skills/skill.mp-conformity-docs.json",
+      "hash": "fe9c6c513a0099d4b2e8c4a65fd0fbce1d4b45e7e54a288823a15d402159f7df"
     },
     {
       "id": "skill.mp-deadstock",
@@ -533,6 +645,44 @@
       "hash": "389f0ef7c1394f12bdcb804ede8295eae76d9ccf7dcbf318472b7788d0728f66"
     },
     {
+      "id": "skill.mp-niche-research",
+      "version": "1.0.0",
+      "title": {
+        "ru": "Анализ ниши и сезонности",
+        "en": "Niche and seasonality research"
+      },
+      "summary": {
+        "ru": "Оценивает спрос, конкуренцию, ценовые полосы и сезонность товара до закупки на Ozon и WB.",
+        "en": "Estimates demand, competition, price bands and seasonality before you buy stock for Ozon and WB."
+      },
+      "triggers": {
+        "ru": [
+          "анализ ниши",
+          "оценить нишу",
+          "оцени нишу",
+          "выбрать нишу",
+          "ниша для товара",
+          "что продавать на",
+          "какой товар продавать",
+          "сезонность спроса",
+          "сезонность товара",
+          "mpstats"
+        ],
+        "en": [
+          "niche research",
+          "niche analysis",
+          "product research",
+          "what to sell on",
+          "demand estimate",
+          "seasonality of demand",
+          "is this niche worth",
+          "mpstats"
+        ]
+      },
+      "path": "skills/skill.mp-niche-research.json",
+      "hash": "a0035d30f0496cbb06cbbd4cc7585a04a956e5fefa4180d2654fd4ac5cc5d928"
+    },
+    {
       "id": "skill.mp-ozon-fbo-supply",
       "version": "1.0.0",
       "title": {
@@ -635,6 +785,42 @@
       },
       "path": "skills/skill.mp-returns.json",
       "hash": "e52d043f827f8913107a314329dc7e5151a18875e3113aea4d3761ba14ac3b58"
+    },
+    {
+      "id": "skill.mp-review-insights",
+      "version": "1.0.0",
+      "title": {
+        "ru": "Анализ отзывов: на что жалуются",
+        "en": "Review insights: what buyers complain about"
+      },
+      "summary": {
+        "ru": "Собирает отзывы по артикулам, находит темы жалоб и артикулы, у которых падает рейтинг.",
+        "en": "Groups reviews by article, finds complaint themes and the articles whose rating is falling."
+      },
+      "triggers": {
+        "ru": [
+          "анализ отзывов",
+          "проанализируй отзывы",
+          "темы отзывов",
+          "на что жалуются покупатели",
+          "на что жалуются клиенты",
+          "рейтинг товара упал",
+          "рейтинг артикула",
+          "почему низкий рейтинг",
+          "недостатки товара по отзывам"
+        ],
+        "en": [
+          "review analysis",
+          "analyze reviews",
+          "review themes",
+          "what buyers complain about",
+          "rating dropped",
+          "why low rating",
+          "product weaknesses from reviews"
+        ]
+      },
+      "path": "skills/skill.mp-review-insights.json",
+      "hash": "b541a60f62a6d243ca15ff94b1ab871c1fcfac35ae249f8080a2f9c34ec24d50"
     },
     {
       "id": "skill.mp-reviews",
