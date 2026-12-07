@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "skill.mp-niche-research",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Анализ ниши и сезонности",
+    "en": "Niche and seasonality research"
+  },
+  "summary": {
+    "ru": "Оценивает спрос, конкуренцию, ценовые полосы и сезонность товара до закупки на Ozon и WB.",
+    "en": "Estimates demand, competition, price bands and seasonality before you buy stock for Ozon and WB."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "request_secret",
+      "ask_user",
+      "web_fetch",
+      "write_file",
+      "read_file",
+      "csv_query",
+      "browser_nav",
+      "browser_page"
+    ],
+    "triggers": {
+      "ru": [
+        "анализ ниши",
+        "оценить нишу",
+        "оцени нишу",
+        "выбрать нишу",
+        "ниша для товара",
+        "что продавать на",
+        "какой товар продавать",
+        "сезонность спроса",
+        "сезонность товара",
+        "mpstats"
+      ],
+      "en": [
+        "niche research",
+        "niche analysis",
+        "product research",
+        "what to sell on",
+        "demand estimate",
+        "seasonality of demand",
+        "is this niche worth",
+        "mpstats"
+      ]
+    },
+    "body": "Niche check before buying stock for Ozon / Wildberries (WB). Every sales or revenue number from a third party is a modelled estimate: never promise sales.\nData source, ask_user which the person has:\n(a) MPSTATS subscription: request_secret MPSTATS_TOKEN; base https://mpstats.io/api/, header \"X-Mpstats-TOKEN: {{secret:MPSTATS_TOKEN}}\". WB category data sits under /analytics/v1/wb/category/ (items, trends, by_date, price_segmentation, brands, sellers); Ozon and Yandex Market have own sections: read the current docs first. HTTP 202 = not ready, repeat later; 429 = wait Retry-After seconds; quota: GET user/report_api_limit.\n(b) No paid service: public WB search (the search positions method, pause 1.5 s per page), top 100-300 cards of 3-5 queries; Ozon via browser_nav/browser_page. Say plainly that this shows prices and competition, not sales.\nSteps:\n1. Fix the exact product and buyer queries (never invent them).\n2. Demand: monthly revenue and sales for 12+ months (one season hides the trend). Seasonality index = month / yearly average; note the peak month and the date stock must be accepted by: production + delivery + FBO acceptance.\n3. Concentration: revenue share of the top 10 sellers and top 10 cards (over about 50% = closed niche); how many cards younger than 6 months already sell (open niche if many).\n4. Price: 3-4 price bands; take the band with the most revenue, not the cheapest.\n5. Entry barrier: reviews and rating of the top cards; how many sellers advertise.\n6. Margin: landed cost + commission + logistics + ads at the band's median price with the unit economics method; ask the person for the minimum margin.\n7. Check category restrictions: Chestny Znak marking, certificates, brand/IP limits.\nResult: one table per niche (trend, peak month, top-10 share, median price, margin, verdict go / test batch / skip, 3 risks). Raw exports stay in files, read with csv_query. Read only: nothing changes in any shop."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

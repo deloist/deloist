@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "skill.ssh-servers",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "dev",
+  "tier": "verified",
+  "title": {
+    "ru": "Сервер по SSH",
+    "en": "Servers over SSH"
+  },
+  "summary": {
+    "ru": "Команды, файлы, долгие задачи и проверка сервера по SSH: без зависаний, с копией перед правкой и вопросом перед опасным.",
+    "en": "Commands, files, long jobs and health checks on a server over SSH: no hangs, a backup before edits, a question before anything risky."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "ask_user"
+    ],
+    "auto": true,
+    "commands": [
+      "ssh",
+      "scp",
+      "sftp",
+      "rsync"
+    ],
+    "triggers": {
+      "ru": [
+        "ssh",
+        "scp",
+        "sftp",
+        "rsync",
+        "vps",
+        "впс",
+        "на сервере",
+        "на сервер",
+        "по ssh",
+        "удалённый сервер",
+        "удаленный сервер",
+        "nginx",
+        "systemd",
+        "systemctl",
+        "journalctl"
+      ],
+      "en": [
+        "ssh",
+        "scp",
+        "sftp",
+        "rsync",
+        "vps",
+        "on the server",
+        "to the server",
+        "remote server",
+        "nginx",
+        "systemd",
+        "systemctl",
+        "journalctl"
+      ]
+    },
+    "body": "SSH (servers are aliases from ~/.ssh/config):\n- Always `ssh -o BatchMode=yes -o ConnectTimeout=10 alias \"cmd\"`. Probe first with `hostname && uptime`.\n- \"Permission denied (publickey)\": tell the person, don't hunt for keys. \"Host key verification failed\" on a new host: confirm with ask_user, then connect once with `-o StrictHostKeyChecking=accept-new`. \"REMOTE HOST IDENTIFICATION HAS CHANGED\": stop, tell the person. Never `StrictHostKeyChecking=no`.\n- Nothing interactive: `sudo -n`, `--no-pager`, `DEBIAN_FRONTEND=noninteractive apt-get -y`, `top -bn1`. No `-f` follows, no nano/vim/less/`crontab -e`. Trim output: `| tail -n 50`.\n- Your local shell expands `%VAR%`/`$VAR` even inside quotes. Multi-line or server variables: write an LF script, `scp x.sh alias:/tmp/x.sh`, then `ssh alias \"bash /tmp/x.sh; rm -f /tmp/x.sh\"`. `$'\\r'` errors mean CRLF.\n- Jobs over ~2 min: `ssh alias \"cd /srv/app && nohup ./job.sh > /tmp/job.log 2>&1 < /dev/null &\"`, then poll `tail -n 20 /tmp/job.log`.\n- Config edits: back up to `/var/backups/` with today's date (never beside it: nginx loads copies from `sites-enabled`), validate (`nginx -t`, `sshd -t`, `docker compose config -q`), then `reload`, not `restart`. Failed: restore.\n- ask_user before deletes (`rm -rf`, `prune`, `down -v`, `DROP`), reboot, `dd`/`mkfs`, sshd or firewall changes. Dump the DB before an import or migration. After an sshd/firewall change keep the session open until a new `ssh alias \"echo ok\"` works.\n- Check transfers: `sha256sum` on the server vs `certutil -hashfile file SHA256` locally.\n- No `-A`, `-R`, `-D`. `docker compose`, not `docker-compose`.\n- Report: server, what changed (exit codes), check result, rollback."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

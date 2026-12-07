@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "skill.mp-shop-audit",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Аудит витрины",
+    "en": "Storefront audit"
+  },
+  "summary": {
+    "ru": "Проверяет витрину: карточки без фото, ошибки модерации, пустые обязательные поля, скрытые и заблокированные; даёт список, что исправить.",
+    "en": "Audits the storefront: cards without photos, moderation errors, empty required fields, hidden or blocked cards; a list of what to fix."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "request_secret",
+      "ask_user",
+      "write_file",
+      "read_file",
+      "csv_append",
+      "csv_query"
+    ],
+    "triggers": {
+      "ru": [
+        "аудит витрины",
+        "аудит карточек",
+        "аудит магазина",
+        "карточки без фото",
+        "ошибки модерации",
+        "заблокированные карточки",
+        "скрытые карточки",
+        "проверь карточки магазина"
+      ],
+      "en": [
+        "shop audit",
+        "storefront audit",
+        "cards without photos",
+        "moderation errors",
+        "blocked cards",
+        "hidden cards",
+        "audit my listings"
+      ]
+    },
+    "body": "Keys (request_secret): OZON_CLIENT_ID + OZON_API_KEY (headers Client-Id, Api-Key; api-seller.ozon.ru), WB_API_TOKEN (Authorization, no Bearer). JSON via write_file + curl -d @body.json; big replies to files. Read-only; one CSV (csv_append): article, marketplace, problem, fix.\nOzon: POST /v3/product/list {filter:{visibility:\"ALL\"},limit:1000,last_id}: ALL excludes archived ones (archived: separate pass); then POST /v3/product/info/list {offer_id:[..]} (<=1000) and read: statuses.status_name / status_description / validation_state / moderate_status, errors[], is_archived, price, primary_image, images. Photo count = primary_image + images (primary_image is separate: images alone is off by one). Flag: errors, status not ready for sale, price 0, 0-2 photos, codes error_card_with_deleted_photos (photos wiped by a full import, buyers see old ones for a while), price_is_negative, BR_listing (keyword-list description), double_without_merger_offer (fix the variant attribute such as colour name, not the model). A moderated error lives until resubmission.\nRequired attrs: POST /v1/description-category/attribute (is_required) vs /v4/product/info/attributes.\nWB: POST content-api.wildberries.ru/content/v2/get/cards/list {settings:{cursor:{limit:100},filter:{withPhoto:-1}}} paged by cursor {updatedAt,nmID}; flag empty photos, missing required characteristics (GET /content/v2/object/charcs/{subjectID}, required:true), empty dimensions. Cards that never appeared: POST /content/v2/cards/error/list (empty body; errors keyed by vendorCode; a batch neighbour shows \"fix errors in this group\"). Blocked: GET seller-analytics-api.wildberries.ru/api/v1/analytics/banned-products/blocked and /shadowed (hidden from catalog; 1 request per 10 s). Trash: POST /content/v2/get/cards/trash (trashed cards can keep stock and orders).\nShow top 20 by money at risk and the file path. No writes here: fixes go through the edit skills after ask_user."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

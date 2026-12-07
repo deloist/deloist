@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "skill.mp-competitor-prices",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Цены конкурентов и своя цена",
+    "en": "Competitor prices and own price"
+  },
+  "summary": {
+    "ru": "Следит за ценами похожих товаров и предлагает свою цену, не опуская её ниже минимума.",
+    "en": "Watches prices of similar products and suggests your own price, never below the floor."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "request_secret",
+      "ask_user",
+      "write_file",
+      "csv_append",
+      "csv_query",
+      "browser_nav",
+      "browser_page"
+    ],
+    "triggers": {
+      "ru": [
+        "цены конкурентов",
+        "цена конкурентов",
+        "цены у конкурентов",
+        "мониторинг цен",
+        "подбери цену",
+        "конкуренты по цене"
+      ],
+      "en": [
+        "competitor prices",
+        "price monitoring",
+        "competitor pricing",
+        "suggest price"
+      ]
+    },
+    "body": "Competitor price watch and own price proposal.\nFloor first: ask_user per article for cost price, packaging, tax rate and target profit; get commission (WB: GET common-api.wildberries.ru/api/v1/tariffs/commission; Ozon: commissions in POST /v5/product/info/prices). floor = (cost + logistics + ads share) / (1 - commission - tax - target margin). Store floors in a file. Never propose a price below the floor, and say so when competitors are below it: the answer is \"do not follow\".\nCompetitor prices:\n- WB: public unofficial search https://search.wb.ru/exactmatch/ru/common/v9/search?query=<text>&page=1&resultset=catalog&sort=popular&spp=30&dest=-1257786&curr=rub&lang=ru&appType=1 (User-Agent: Mozilla/5.0; pause 1.5 s; Russian IPs). Price in sizes[0].price.basic / .product is in kopecks (divide by 100). Also rating, feedbacks.\n- Ozon: no API for others' prices: read search results with browser_nav/browser_page.\nCompare buyer-visible prices: the shelf shows the price after the marketplace discount, not the seller price you typed. Pick 5-10 truly similar products (same size, set, material, rating band), use the median, ignore outliers; a cheaper competitor with half the reviews is not a reason to cut. Stay within roughly 10-15% of the category average.\nProposal table: article, current, competitor median/min, floor, suggested, expected margin. Writes need ask_user approval of that table.\nWB write: POST discounts-prices-api.wildberries.ru/api/v2/upload/task {\"data\":[{\"nmID\":..,\"price\":..,\"discount\":..}]}; verify with GET /api/v2/list/goods/filter?limit=10&filterNmID=<id> and GET /api/v2/quarantine/goods (a big drop puts the item in quarantine).\nOzon write: POST /v1/product/import/prices with price AND min_price together (price alone gives price_less_than_min_auto_price and the old price stays); old_price must be strictly above price. Verify with POST /v5/product/info/prices. Report what really changed."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

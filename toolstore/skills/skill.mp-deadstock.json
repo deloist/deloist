@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "id": "skill.mp-deadstock",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Неликвид: скидка, вывоз, снятие",
+    "en": "Dead stock decisions"
+  },
+  "summary": {
+    "ru": "Находит залежавшийся товар и подсказывает: скидка, забрать со склада или снять с продажи; причина решения - стоимость хранения.",
+    "en": "Finds slow-moving stock and decides: discount, take it back from the warehouse, or delist; storage cost is the reason."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "request_secret",
+      "ask_user",
+      "write_file",
+      "read_file",
+      "csv_append",
+      "csv_query"
+    ],
+    "triggers": {
+      "ru": [
+        "неликвид",
+        "залежавш",
+        "медленно продающиеся товары",
+        "товары без продаж",
+        "затоваренность",
+        "стоимость хранения",
+        "платное хранение",
+        "что делать с остатками"
+      ],
+      "en": [
+        "dead stock",
+        "slow moving stock",
+        "slow-moving",
+        "overstock",
+        "storage cost",
+        "paid storage",
+        "products without sales"
+      ]
+    },
+    "body": "Keys (request_secret): OZON_CLIENT_ID + OZON_API_KEY (headers Client-Id, Api-Key; api-seller.ozon.ru), WB_API_TOKEN (Authorization, no Bearer). JSON via write_file + curl -d @body.json; big replies to files. Dead stock. Read-only analysis first, actions after ask_user.\nSales (60-90 days): Ozon POST /v3/posting/fbo/list + POST /v4/posting/fbs/list (limit<=100); WB GET statistics-api.wildberries.ru/api/v1/supplier/sales?dateFrom=..&flag=0. Stock: Ozon POST /v4/product/info/stocks; WB async GET seller-analytics-api.wildberries.ru/api/v1/warehouse_remains -> /tasks/{id}/status -> /download.\nStorage cost: WB GET /api/v1/paid_storage?dateFrom&dateTo (<=8 days per task) -> status -> download, warehousePrice per nmId/day (not in the finance report). Ozon: POST /v1/finance/accrual/by-day, NON_ITEM \"Placements\" is account-wide: spread over skus by FBO unit-days.\nPer sku: rate = units/days; cover = stock/rate; holding cost = storage per unit-day * cover + cost of tied money (ask cost of goods and capital rate). Classes: no sales, cover >180, 90-180. Table: article, stock, rate, cover, storage/month, stuck money.\nOptions (recommend, never execute unasked):\n- Discount: floor = cost + remaining storage; Ozon POST /v1/product/import/prices (price+min_price together, old_price 0 or above price); WB POST discounts-prices-api.wildberries.ru/api/v2/upload/task (3x below old price = quarantine). Check promotions do not push lower.\n- Take back: removal/return request in the cabinet (browser_human), paid per unit: compare with storage.\n- Delist: zero FBS stock, then Ozon POST /v1/product/archive {product_id:[..]} (refused with \"item has fbo stock\": take back first) or WB POST /content/v2/cards/delete/trash {nmIDs:[..]} (30 days, reversible; keeps stock and orders: zero first). Archive/trash, never delete.\nShow totals and the 10 biggest items via ask_user; re-read after writes."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "skill.mp-buyer-questions",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Вопросы покупателей Ozon и WB",
+    "en": "Buyer questions on Ozon and WB"
+  },
+  "summary": {
+    "ru": "Готовит ответы на вопросы покупателей по карточке и прошлым ответам, отправляет только после вашего одобрения.",
+    "en": "Drafts answers to buyer questions from the card and past answers; sends only after your approval."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "request_secret",
+      "ask_user",
+      "write_file",
+      "csv_query",
+      "browser_nav",
+      "browser_page",
+      "browser_human"
+    ],
+    "triggers": {
+      "ru": [
+        "вопросы покупателей",
+        "вопросы покупателя",
+        "вопрос покупателя",
+        "ответь на вопросы",
+        "ответы на вопросы",
+        "вопросы на озон",
+        "вопросы на вб",
+        "вопросы по товару",
+        "неотвеченные вопросы"
+      ],
+      "en": [
+        "buyer questions",
+        "answer questions",
+        "unanswered questions",
+        "questions on ozon",
+        "questions on wildberries",
+        "customer questions"
+      ]
+    },
+    "body": "Buyer questions, Ozon and Wildberries (WB).\nKeys: request_secret OZON_CLIENT_ID, OZON_API_KEY (headers Client-Id, Api-Key; host api-seller.ozon.ru) and WB_API_TOKEN (header Authorization without Bearer; host feedbacks-api.wildberries.ru; token scope: questions and reviews). In curl use {{secret:NAME}}; JSON bodies via write_file + -d @body.json; save big replies to files.\nRead unanswered:\n- WB: GET /api/v1/questions?isAnswered=false&take=100&skip=0&order=dateDesc, raise skip until a page is shorter than take.\n- Ozon: POST /v1/question/list {\"filter\":{\"status\":\"UNPROCESSED\"},\"last_id\":\"\",\"limit\":100,\"sort_dir\":\"DESC\"}, continue with the returned last_id; ignore items already PROCESSED. An error mentioning Premium Plus means the shop plan has no questions API: work in the cabinet with browser_* (person logs in via browser_human).\nContext per question: Ozon POST /v3/product/info/list (attributes, description); WB POST content-api.wildberries.ru/content/v2/get/cards/list. Past answers = the shop voice: WB same list with isAnswered=true; Ozon POST /v1/question/answer/list {\"last_id\":\"\",\"question_id\":\"..\",\"sku\":<int>}.\nDraft rules: use only facts from the card (size, material, contents, compatibility). A fact is missing: say so honestly and put the question to the person, never guess. No links, phones, messengers or offers to buy elsewhere. Short, polite, answer the exact question first.\nSend only after ask_user approval of the full table question -> draft:\n- WB: PATCH /api/v1/questions {\"id\":\"..\",\"text\":\"..\",\"state\":\"wbRu\"}\n- Ozon: POST /v1/question/answer/create {\"question_id\":\"..\",\"sku\":<int>,\"text\":\"..\"} (sku must be a number).\nNever auto-retry a send: a retry can post a duplicate. After a timeout re-read the question first. Afterwards re-list unanswered and report what was sent and what is still open."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

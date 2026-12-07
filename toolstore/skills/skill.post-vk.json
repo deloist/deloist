@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "skill.post-vk",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "marketing",
+  "tier": "verified",
+  "title": {
+    "ru": "Пост ВКонтакте",
+    "en": "VK post"
+  },
+  "summary": {
+    "ru": "Запись на стене сообщества или страницы ВКонтакте с картинкой, сразу или отложенная.",
+    "en": "A post on a VK community or profile wall with an image, now or postponed."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "browser_nav",
+      "browser_page",
+      "browser_mouse",
+      "browser_keyboard",
+      "browser_human",
+      "ask_user"
+    ],
+    "triggers": {
+      "ru": [
+        "вконтакт",
+        "пост вк",
+        "в вк",
+        "группа вк",
+        "стена вк",
+        "vk.com"
+      ],
+      "en": [
+        "vkontakte",
+        "vk post",
+        "vk.com",
+        "vk group",
+        "on vk"
+      ]
+    },
+    "body": "How to post on VK:\n1. Ask the person where to post: their page or a community (link). Open it with browser_nav.\n2. Click the new post field (\"What's new?\" or \"Write something…\") and type the text.\n3. Image: the photo icon under the field → file input → browser_page upload. Wait for the preview.\n4. In a community check the post goes out on behalf of the community, not the personal page.\n5. Postponed: the clock icon (\"Timer\") next to the button → date and time → the button becomes \"Add to queue\". Right now — \"Post\".\n6. After posting find the post on the wall and send the link; postponed ones are under \"Postponed posts\".\n\nRules:\n- Sign-in, code or captcha: browser_human, the person does it. Never type passwords or bypass checks.\n- Upload only files from your folder; no file — ask the person to send it.\n- Before the final button confirm account, text, file and time with ask_user, unless this exact post was approved.\n\nRules:\n- Sign-in, code or captcha: browser_human, the person does it. Never type passwords or bypass checks.\n- Upload only files from your folder; no file — ask the person to send it.\n- Before the final button confirm account, text, file and time with ask_user, unless this exact post was approved."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [
+      "browser"
+    ],
+    "sites": []
+  }
+}
