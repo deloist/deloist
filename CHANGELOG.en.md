@@ -4,6 +4,39 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-07
+
+### Added
+
+- **Investing: skills and exchange orders at your decision.** The tool store has four skills: portfolio review, price and signal monitoring, Polymarket (read-only) and honest backtesting. A new "Investing" settings section holds the risk notice you accept once (the skills are not installed without it) and a T-Invest sandbox token. A bot prepares an order as a card (instrument, side, quantity, price, account, broker); it goes to the exchange only when you press "Send" yourself, even in "Free hand". Only the sandbox is connected for now: the money is test money. This is not an investment recommendation: you make the decisions and answer for them.
+
+- **Charts and dashboards from a bot.** A window with candlesticks and volume, lines, entry and exit markers, SL/TP levels, KPI tiles and a table; a timeframe switch, a legend under the cursor, light and dark themes. A chat tool row has an "Open" button. The bot hands over data only, no code or HTML, and the size is capped. Charts are drawn by TradingView Lightweight Charts (Apache-2.0); its logo stays on the chart.
+
+- **Brokerage account: read only.** The catalog has T-Invest and BCS (their official MCP servers). Issue the token in the broker's account as read-only: the servers' trading tools cannot be switched off on their side. Skills: "Brokerage account: read only" and "MOEX quotes and candles" (MOEX ISS and Alor candles, no key). The bot fetches data on your computer; Deloist neither stores nor redistributes it, and the exchanges' and brokers' data terms still apply.
+
+- **New skills arrive without a release, and there are more.** Once a day the program fetches the signed skill list from the site (a GitHub mirror is the fallback), and the bot suggests new skills right away. 32 skills for sellers were added (Ozon, Wildberries, Yandex Market, niche research, review insights, China landed cost and more). The store and `find_tool` show community skills from skills.sh: we do not vouch for them, and they install only through a card with the full text, even in "Free hand".
+
+- **"Save as process" under a finished turn.** If the bot did something in a turn (pages, commands, files), a button under it builds a process draft and opens it on the canvas: "manual" → a bot with the same steps → "output", with an "approval" where the bot would normally ask. Addresses and file names move into "Run fields"; passwords and keys never reach the process. The draft sits in Processes: check it, adjust it and run or delete it.
+- **Word, PowerPoint, Excel and PDF documents.** The bot reads incoming `.docx`, `.pptx` and `.xlsx` as text and tables, and the file drawer previews them. It writes real `.docx`, `.pptx`, `.xlsx` (`=formula` stays a formula) and `.pdf` from Markdown: headings, lists, tables, pictures; the Embers kit colours by default, a brand set in a block at the top of the file. PDF needs a system font with Cyrillic and replaces pictures with a caption for now. There is a "Word and PowerPoint documents" skill.
+
+- **Insights from conversations.** The shared memory window has a switch: once a day a junior model of each bot rereads the past day's conversations and adds to its own memory what you corrected and asked for more than once. It never changes your facts or rules (a rule it finds is only suggested), never saves passwords or keys, and every entry can be undone in the memory log. It is on from the start: the review spends a little money even while you are away and stays within the bot's monthly limit.
+
+### Changed
+
+- **Switching a bot's model hands the context over at once and continues a stopped task.** The "Context handed over" line appears at the moment of the switch. If the last turn stopped on a failure another model can fix (stuck, network, sign-in, limit), it continues on the new model; a finished task is never restarted.
+
+- **"Next steps" no longer lose the countdown.** If an answer arrived while the window was hidden, the recommended step waits and the ten-second countdown starts when you return to the window (it does not start while the input box is not empty).
+
+- **The bot's browser, X and Instagram are more reliable.** The shared browser queue has states and a job number, a card releases the browser while it waits for you, and several deletions in X use one card. In X the bot does not publish twice and checks the daily reply limit before the card; in Instagram it checks a reel's frame before uploading.
+
+- **A helper no longer holds the bot up or "fails" for nothing.** A long errand runs in the background for as long as it needs while the bot moves on; when the helper finishes, fails or hangs (20 minutes without a single step), the bot gets the result as a separate turn. The helper card in the feed is one line: the errand, model, usage and state ("working", "in the background", "done", "error"), with the result line under it; click opens the steps.
+
+### Fixed
+
+- **The bot panel no longer freezes when it opens.** On graphics cards where the heavy avatar shaders were compiled on the fly, the window could freeze for tens of seconds (measured: 17.8 s). The shaders are now built in the background: the longest main-thread step is about 0.1 s.
+
+- **Codex bots read files on Windows.** In read mode commands failed with an access error because of the elevated sandbox in the owner's personal Codex settings; the bot now runs without elevation: it reads its folder and writes nothing outside it.
+
 ## [0.5.7] — 2026-12-05
 
 ### Added
