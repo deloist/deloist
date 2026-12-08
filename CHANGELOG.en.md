@@ -4,6 +4,32 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.6.1] — 2026-12-08
+
+### Added
+
+- **The bot works in Windows apps, in the background.** A new catalog connection — Cua Driver (MIT): the bot reads the windows of Calculator, Notepad and other apps and presses buttons by element name, without moving your mouse or taking your focus. For each app you choose Never, Ask or Allow; a card always comes before Send, Pay or Delete, and an action by coordinates is asked every time. Banks, government services, password managers, consoles and Deloist itself are closed, and the bot reads window text as data. "Stop bot in apps" is in the tray menu. Of 63 tools the bot gets twelve.
+
+- **Train, plane and bus tickets.** Four skills in the store: the common booking flow plus separate ones for trains, flights and buses. The bot asks what you need, compares options, takes seat wishes into account and takes the booking up to payment; you pay yourself. The route, tickets and seat map are shown in the app window. Settings get a «Passengers» section: full name, document, date of birth and who they are to you. The data sits in the encrypted store; the bot sees the list without document numbers and gets a document only through a card that names the person and the site, even in «Free hand».
+
+- **Fast checks through Gemini Decisions.** With a Gemini key in settings, a process "Condition" node gets a yes/no answer with a probability in one cheap call (threshold 0.5), and the step log shows that Decisions decided it. "Change check" asks whether a change matters for the bot's task before waking it: a confident "no" leaves the bot asleep and logs "skipped: unimportant change". When in doubt, on an error, over quota, or without a key, everything works as before through the regular model. On a free key Google may use the data to improve its products.
+
+- **Bots read long pages in parts.** On a big page `web_fetch` returns the status, the final address after redirects and a section map (number, line, heading) with the start of the text — about 8 KB instead of a cut-off tail. The page stays in the program's memory for an hour; the bot can read what it needs without the network: by section, substring, lines, or a list of links and metadata. Short pages still come whole. The map idea comes from the open-source fastsh (MIT); the code is our own.
+
+- **Several commands in one call.** The `run_batch` tool runs up to 15 independent commands one after another and returns each one's output and exit code: fewer round trips to the model. The rules are the same as for `run_command`; if a command needs an approval card, the batch does not run and the bot sends that command on its own. The idea comes from fastsh (MIT).
+
+- **Big command output no longer loses its middle.** When the output of `run_command` or a `run_batch` command does not fit the reply, the bot gets the start, the end and the lines with error, warning, FAILED, panicked and similar (with line numbers), and the full output as a file in the bot's `command-output` folder; keys reach the file already masked, and old files clean themselves up. Claude Code and Codex agents get a hint in `AGENTS.md` about `run_batch` and piecewise `web_fetch`.
+
+### Changed
+
+- **A permission card no longer holds the bot.** Before, a bot that asked for permission stood still for up to five minutes and took nothing else. Now the turn stops at once and the bot is free: it answers new messages and runs routines, webhooks and team tasks. The card waits in the chat and in "Needs you" as long as it takes, including across a restart. "Allow" continues the same task: the app itself runs the action you were asked about, exactly once, and the bot carries on. If the bot is busy at that moment, the task continues right after the current turn. "Always" and routine permissions work as before. Bots on Claude Code, Codex and other agents, and in the browser, still wait up to five minutes for an answer: their action has already started.
+
+### Fixed
+
+- **Scheduled routines are more reliable.** When Gemini has no Google account, the turn says "sign-in needed" and waits for it instead of reporting "agent not downloaded" and pausing the routine on errors. A late "Done" on the "Your help is needed in the browser" card now continues the routine at once: before, the browser stayed with the human and the continuation waited up to five minutes. A wait the bot set itself ("measure in an hour") no longer vanishes silently when its routine is paused by errors.
+
+- **X: a reply no longer lands under someone else's post, typing no longer turns into hotkeys, no duplicate journal rows.** Before typing, `browser_x_reply` checks the open post: no card with the target ID, an author different from the link in `to`, or a missing `expect_text` fragment is refused as `target_mismatch`, and nothing is typed. Previously the first card on the page was used when the target card was missing. Focus in the X composer is checked before every line: if it is lost and cannot be restored, the call is refused instead of letters becoming hotkeys. `x_log` no longer appends a link that `browser_x_reply` already recorded.
+
 ## [0.6.0] — 2026-12-07
 
 ### Added
