@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "serial": 12,
+  "serial": 19,
   "items": [
     {
       "id": "skill.broker-market-data",
@@ -1304,7 +1304,7 @@
     },
     {
       "id": "skill.mp-yandex-market",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": {
         "ru": "Яндекс Маркет: карточки, цены, остатки",
         "en": "Yandex Market: cards, prices, stocks"
@@ -1332,7 +1332,7 @@
         ]
       },
       "path": "skills/skill.mp-yandex-market.json",
-      "hash": "bfe7778bd1c96a850bf6daefeccdd2382c3cc330ba7b3becdc2026d1fe67992d"
+      "hash": "3dc812158b95e3ffcc7178d78b10dab5e5dca26a3042a41d951a54de7e2a7f60"
     },
     {
       "id": "skill.post-instagram",
@@ -1558,6 +1558,143 @@
         "sftp",
         "rsync"
       ]
+    },
+    {
+      "id": "skill.travel-avia",
+      "version": "1.0.0",
+      "title": {
+        "ru": "Авиабилеты: Авиасейлс и Туту",
+        "en": "Air tickets: Aviasales and Tutu"
+      },
+      "summary": {
+        "ru": "Как искать рейсы на Авиасейлс, Туту и Яндекс Путешествиях, сравнивать тарифы с багажом и не попасть на лишние доплаты.",
+        "en": "How to search flights on Aviasales, Tutu and Yandex Travel, compare fares with baggage and avoid extra fees."
+      },
+      "triggers": {
+        "ru": [
+          "авиасейлс",
+          "авиабилет",
+          "авиабилеты",
+          "билет на самолёт",
+          "билет на самолет",
+          "дешёвые билеты",
+          "дешевые билеты",
+          "рейс"
+        ],
+        "en": [
+          "aviasales",
+          "flight ticket",
+          "cheap flights",
+          "plane ticket"
+        ]
+      },
+      "path": "skills/skill.travel-avia.json",
+      "hash": "a5d922d924c755e9a3cefab9cf2ece845a6578f7dd1386ff7a54f23d2d7c6f60"
+    },
+    {
+      "id": "skill.travel-bus",
+      "version": "1.0.0",
+      "title": {
+        "ru": "Автобусы: Туту, Busfor, Яндекс",
+        "en": "Buses: Tutu, Busfor, Yandex"
+      },
+      "summary": {
+        "ru": "Как искать автобусные рейсы на Туту, Busfor и Яндекс Путешествиях и выбирать перевозчика и место.",
+        "en": "How to search bus trips on Tutu, Busfor and Yandex Travel and pick the carrier and seat."
+      },
+      "triggers": {
+        "ru": [
+          "билет на автобус",
+          "билеты на автобус",
+          "автобус",
+          "междугородний автобус",
+          "busfor",
+          "бусфор",
+          "автовокзал"
+        ],
+        "en": [
+          "bus ticket",
+          "intercity bus",
+          "busfor"
+        ]
+      },
+      "path": "skills/skill.travel-bus.json",
+      "hash": "a58070437fd4f67b9992f73e32eb8c3fdf4cd03b95819da13b44d2b73c7f424c"
+    },
+    {
+      "id": "skill.travel-rail",
+      "version": "1.0.0",
+      "title": {
+        "ru": "Поезд: Туту и РЖД шаг за шагом",
+        "en": "Train: Tutu and RZD step by step"
+      },
+      "summary": {
+        "ru": "Как искать поезда на Туту и РЖД, фильтровать нижние места и выбирать вагон и место по схеме.",
+        "en": "How to search trains on Tutu and RZD, filter lower berths and pick the car and seat on the map."
+      },
+      "triggers": {
+        "ru": [
+          "туту",
+          "ржд",
+          "ж/д билет",
+          "жд билет",
+          "билет на поезд",
+          "нижние места",
+          "нижнее место",
+          "место у туалета",
+          "плацкарт",
+          "купе"
+        ],
+        "en": [
+          "tutu",
+          "rzd",
+          "train seat",
+          "lower berth",
+          "train ticket"
+        ]
+      },
+      "path": "skills/skill.travel-rail.json",
+      "hash": "86ad2f1e42cc44cc771d8e8161dded457c63ada9df74406a0c5dda9de559f58d"
+    },
+    {
+      "id": "skill.travel-tickets",
+      "version": "1.0.0",
+      "title": {
+        "ru": "Билеты: поезд, самолёт, автобус",
+        "en": "Tickets: train, plane, bus"
+      },
+      "summary": {
+        "ru": "Общий порядок: что спросить, как сравнить варианты, как подтвердить и довести бронь до оплаты. Платите вы.",
+        "en": "The common flow: what to ask, how to compare options, how to confirm and take the booking up to payment. You pay."
+      },
+      "triggers": {
+        "ru": [
+          "билет на поезд",
+          "билеты на поезд",
+          "билеты ржд",
+          "билет ржд",
+          "авиабилет",
+          "билет на самолёт",
+          "билет на самолет",
+          "билет на автобус",
+          "билеты на автобус",
+          "нижнее место",
+          "плацкарт",
+          "купить билет",
+          "забронируй билет"
+        ],
+        "en": [
+          "train ticket",
+          "plane ticket",
+          "flight ticket",
+          "bus ticket",
+          "book a train",
+          "book a flight",
+          "lower berth"
+        ]
+      },
+      "path": "skills/skill.travel-tickets.json",
+      "hash": "1745bdbd6acff91cce133b4a047f66f1a40996b342bc6fb1baaa6c5a4f149c50"
     }
   ]
 }
