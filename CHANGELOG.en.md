@@ -4,6 +4,62 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.6.2] — 2026-12-10
+
+### Added
+
+- **One more folder for a bot.** Add folder under the input field opens the usual Windows folder picker: the bot works there too without extra questions.
+- **Sign in with a phone number.** Our bot in MAX or Telegram sends the code: open the bot, tap “Share my number” and enter the six digits. Next time the code arrives right away.
+
+- **A lively background on the start screens.** Language choice and sign-in: a grid of squares lights up under the mouse, and a click sends a ripple across it.
+- **Delayed bot actions.** A bot sets a tool call for later ("read the numbers in 24 hours", "pin a comment once the video is out"), and the app runs it itself, without a bot turn, with the same permissions. List and cancel in Reminders.
+- **Usage statistics.** The app anonymously counts which screens and buttons are opened and where people get stuck on first start. No texts, messages or file names. The switch sits with error reports in Settings → Updates and about.
+
+- **What a turn changed.** Under a bot's answer that changed files in its folder there is now “Changed files: N”: the file list, a diff for each and a “Restore” button that makes the file what it was before that turn. Needs git on the computer.
+
+- **Report to an address.** A process or team tells your address when it starts, waits for a decision, finishes or hits a limit. A signing secret is optional.
+
+- **Formulas in answers.** `$…$`, `$$…$$`, `\(…\)` and `\[…\]` in a finished answer are shown as formulas (KaTeX ships with the app and loads only at the first formula). Prices like “$5 and $10” stay text.
+
+- **Diagrams in answers.** A `mermaid` block in a finished answer is drawn as a diagram in the theme colours, with “Show code” and “Copy” buttons; mindmap and architecture stay as text.
+
+- **Date and time of a scheduled post in one step.** The app puts the date and time into the page field itself and checks the result: the time no longer sticks to the old value.
+
+### Changed
+
+- **The default model is DeepSeek Flash** instead of gpt-4o-mini: new installs and bots without a chosen model get it.
+- **Buttons in the input field are one size**, and so are their icons.
+- **In an empty chat the bot greets you large and centred**, then flies to its place in the header after the first message.
+- **A simpler first start.** Instead of a team that interviews you there is one Deloist assistant and a big "How can I help you?": just type the task. You can still build a team with questions through New team.
+- **A key file can be allowed “Always”.** A bot used to ask about the same `.env` on every run. The card now offers “Always allow here”: the rule applies to that bot and that file. An SSH key can still be allowed only for the current conversation.
+
+- **A new code screen.** Six cells in one capsule: digits appear smoothly, the capsule shrinks to “Checking” and then “Done”. The Sign in button is no longer needed.
+
+- **A simpler documents window after sign-in.** The whole card ticks the box, a ticked card is highlighted, one wide Accept button.
+
+- **The welcome gift is shown:** the amount counts up and flies to the balance. The top-up window no longer opens by itself.
+
+- **Getting started sits at the top left of the chat,** with a No thanks button. The balance window says when the welcome gift was already claimed on this computer.
+
+- **The AI choice screen after sign-in.** One Start card with DELOIST AI, other AIs as tiles: install, sign-in and key appear only after you pick one.
+
+- **Light theme by default.** Until you pick a theme yourself, the app opens light instead of following the Windows theme.
+- **Auto-step is visible and waits for you.** A message sent by the recommended step is marked Auto-step; at most three go in a row, and while the window is minimised the step waits.
+
+- **Bots spend less on reading settings.** A bot asks only for the sections it needs, and gets the long model list only when it asks for it.
+
+### Fixed
+
+- **Checking whether a program exists no longer looks like installing it.** A command such as `command -v npx` or `which bun` used to show on the card as “installs software (npx, npx)”. Now only a real installer run is called that, and each program is named once.
+- **An agent no longer reads `.env` with its own file reading.** Claude Code and other agents read a key file through Deloist: the bot sees `{{secret:NAME}}`, not the token.
+- **A late "Allow" no longer loses the action.** If a bot stopped waiting for a card, "Allow" runs exactly the action on the card and gives the bot its result.
+
+- **Bots no longer stop with "kept repeating the same action" during ordinary work.** Clicks on different spots and waiting for a page are not repeats. If a bot is really stuck, the turn pauses with "Needs you" and says what repeated.
+
+- **A tab you open is not handed to a bot.** If you type an address in the bots' browser window, the bot stays on its own page and does not act on yours. A tab opened by the bot's own click is reported in the reply (`opened_tab`), and the bot stays on the previous one until it switches itself.
+
+- **The “Promised” list no longer piles up.** Your question is carried into one next turn and then closes; a promise with a time closes once that time has come. A repeat does not make a second item, and a web address no longer cuts a sentence into scraps.
+
 ## [0.6.1] — 2026-12-08
 
 ### Added
