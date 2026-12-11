@@ -10,9 +10,9 @@
 - **Pricing:** Desktop app is free forever for personal and business use; users bring their own free/local models, API keys, existing ChatGPT/Claude/Gemini subscriptions, or optional prepaid Deloist balance
 - **License:** Official desktop builds are freeware (personal & commercial); the Chrome/Edge browser extension in `extension/` is open source under MIT License
 - **Website:** https://deloist.com (EN) / https://deloist.ru (RU)
-- **GitHub:** https://github.com/gordidima-rgb/deloist-agent
-- **Latest Windows Installer:** https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-Setup.exe
-- **Latest Linux Desktop (beta):** https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-linux-x86_64.tar.gz
+- **GitHub:** https://github.com/deloist/deloist
+- **Latest Windows Installer:** https://github.com/deloist/deloist/releases/latest/download/Deloist-Setup.exe
+- **Latest Linux Desktop (beta):** https://github.com/deloist/deloist/releases/latest/download/Deloist-linux-x86_64.tar.gz
 
 ## Core Differentiators
 

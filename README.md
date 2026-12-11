@@ -9,15 +9,15 @@ The native desktop alternative to **Grok Bot**, **Claude Duet**, **OpenAI dots**
 
 Run a persistent team of AI agents on **your own models and subscriptions** (ChatGPT, Claude, Gemini, DeepSeek, Ollama, Claude Code, Codex, MCP & ACP) — with **human-in-the-loop approval cards**, **51 messenger rules**, **dedicated browser control**, **offline voice**, and **Obsidian-compatible Markdown memory**.
 
-[![Latest release](https://img.shields.io/github/v/release/gordidima-rgb/deloist-agent?label=release&color=3b82f6)](https://github.com/gordidima-rgb/deloist-agent/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/deloist/deloist?label=release&color=3b82f6)](https://github.com/deloist/deloist/releases/latest)
 [![Windows & Linux](https://img.shields.io/badge/OS-Windows%2010%2F11%20%7C%20Linux-0078d4?logo=windows&logoColor=white)](#quick-start-windows--linux)
 [![Built with Rust](https://img.shields.io/badge/built%20with-Rust-dea584?logo=rust&logoColor=white)](#architecture--data-privacy)
 [![Free App](https://img.shields.io/badge/app-free%20(personal%20%26%20business)-22c55e)](#pricing-free-app-bring-your-own-models)
-[![GitHub Stars](https://img.shields.io/github/stars/gordidima-rgb/deloist-agent?style=social)](https://github.com/gordidima-rgb/deloist-agent/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/deloist/deloist?style=social)](https://github.com/deloist/deloist/stargazers)
 [![Telegram](https://img.shields.io/badge/Telegram-deloist__app-26a5e4?logo=telegram&logoColor=white)](https://t.me/deloist_app)
 
-**[⬇ Download for Windows](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-Setup.exe)** ·
-**[Linux (beta)](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-linux-x86_64.tar.gz)** ·
+**[⬇ Download for Windows](https://github.com/deloist/deloist/releases/latest/download/Deloist-Setup.exe)** ·
+**[Linux (beta)](https://github.com/deloist/deloist/releases/latest/download/Deloist-linux-x86_64.tar.gz)** ·
 [Website](https://deloist.com) ·
 [Changelog](CHANGELOG.en.md) ·
 [Comparison](docs/COMPARISON.md) ·
@@ -70,13 +70,13 @@ Most AI agent tools force a trade-off: **closed cloud bots** lock you into one p
 ## Quick Start (Windows & Linux)
 
 ### Windows 10 / 11 (recommended)
-1. Download the signed installer: **[Deloist-Setup.exe](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-Setup.exe)** (WebView2 ships with Windows 11).
+1. Download the signed installer: **[Deloist-Setup.exe](https://github.com/deloist/deloist/releases/latest/download/Deloist-Setup.exe)** (WebView2 ships with Windows 11).
 2. Run it and connect any model: a **free tier** (NVIDIA, Groq, Google AI Studio, OpenRouter, Z.ai), **local Ollama / LM Studio**, **your own ChatGPT / Claude / Gemini subscription or API key**, or a prepaid Deloist balance.
 3. Install a ready-made bot or skill from the catalog in one click and assign your first task by text or voice.
 
 ### Linux (beta)
-- **Desktop app** (requires WebKitGTK 4.1): [Deloist-linux-x86_64.tar.gz](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-linux-x86_64.tar.gz)
-- **Headless server** (`deloist --server`): [deloist-server-linux-x86_64.tar.gz](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/deloist-server-linux-x86_64.tar.gz)
+- **Desktop app** (requires WebKitGTK 4.1): [Deloist-linux-x86_64.tar.gz](https://github.com/deloist/deloist/releases/latest/download/Deloist-linux-x86_64.tar.gz)
+- **Headless server** (`deloist --server`): [deloist-server-linux-x86_64.tar.gz](https://github.com/deloist/deloist/releases/latest/download/deloist-server-linux-x86_64.tar.gz)
 - Checksums are published in `SHA256SUMS-linux.txt` with every release.
 
 Updates are digitally signed and installed in one click from inside the app.
@@ -286,14 +286,14 @@ Windows 10 and 11 are the primary platforms. Linux x86_64 (desktop app + headles
 ## License & Open-Source Browser Extension
 
 - The **Chrome / Edge browser extension** in [`extension/`](extension) is **open source under the [MIT License](extension/LICENSE)** so anyone can audit exactly what it touches in the browser.
-- The **Deloist desktop app** in [Releases](https://github.com/gordidima-rgb/deloist-agent/releases) is proprietary software, **free for any use including commercial and business use** under the [Deloist terms of use](https://deloist.ru/legal/offer) (see [LICENSE](LICENSE)).
+- The **Deloist desktop app** in [Releases](https://github.com/deloist/deloist/releases) is proprietary software, **free for any use including commercial and business use** under the [Deloist terms of use](https://deloist.ru/legal/offer) (see [LICENSE](LICENSE)).
 - Third-party attributions: [NOTICE](NOTICE) and [`THIRD_PARTY/`](THIRD_PARTY).
 
 ## Star History
 
 If Deloist saves you time, consider giving it a ⭐ — it helps more Windows & Linux users discover a native, local-first alternative.
 
-[![Star History Chart](https://api.star-history.com/svg?repos=gordidima-rgb/deloist-agent&type=Date)](https://star-history.com/#gordidima-rgb/deloist-agent&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=deloist/deloist&type=Date)](https://star-history.com/#deloist/deloist&Date)
 
 <div align="center">
 <sub>© 2026 Deloist · <a href="https://deloist.com">deloist.com</a> · Provider logos belong to their respective owners and are shown solely to identify supported integrations</sub>

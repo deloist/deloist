@@ -9,15 +9,15 @@
 
 Запускайте постоянную команду ИИ-ботов на **ваших моделях и подписках** (ChatGPT, Claude, Gemini, DeepSeek, GigaChat, Ollama, Claude Code, Codex, MCP и ACP) — с **карточками согласия перед опасными шагами**, **правилами для 51 мессенджера**, **своим браузером**, **офлайн-голосом** и **памятью в Markdown (Obsidian)**.
 
-[![Последняя версия](https://img.shields.io/github/v/release/gordidima-rgb/deloist-agent?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=3b82f6)](https://github.com/gordidima-rgb/deloist-agent/releases/latest)
+[![Последняя версия](https://img.shields.io/github/v/release/deloist/deloist?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=3b82f6)](https://github.com/deloist/deloist/releases/latest)
 [![Windows и Linux](https://img.shields.io/badge/OS-Windows%2010%2F11%20%7C%20Linux-0078d4?logo=windows&logoColor=white)](#быстрый-старт-windows-и-linux)
 [![Написано на Rust](https://img.shields.io/badge/Rust-dea584?logo=rust&logoColor=white)](#архитектура-и-приватность-данных)
 [![Бесплатно](https://img.shields.io/badge/%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0-%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE-22c55e)](#стоимость-бесплатная-программа-свои-модели)
-[![GitHub Stars](https://img.shields.io/github/stars/gordidima-rgb/deloist-agent?style=social)](https://github.com/gordidima-rgb/deloist-agent/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/deloist/deloist?style=social)](https://github.com/deloist/deloist/stargazers)
 [![Telegram](https://img.shields.io/badge/Telegram-deloist__app-26a5e4?logo=telegram&logoColor=white)](https://t.me/deloist_app)
 
-**[⬇ Скачать для Windows](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-Setup.exe)** ·
-**[Linux (бета)](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-linux-x86_64.tar.gz)** ·
+**[⬇ Скачать для Windows](https://github.com/deloist/deloist/releases/latest/download/Deloist-Setup.exe)** ·
+**[Linux (бета)](https://github.com/deloist/deloist/releases/latest/download/Deloist-linux-x86_64.tar.gz)** ·
 [Сайт](https://deloist.ru) ·
 [Что нового](CHANGELOG.md) ·
 [Сравнение](docs/COMPARISON.md) ·
@@ -70,13 +70,13 @@
 ## Быстрый старт (Windows и Linux)
 
 ### Windows 10 / 11 (основная платформа)
-1. Скачайте подписанный установщик: **[Deloist-Setup.exe](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-Setup.exe)** (WebView2 встроен в Windows 11).
+1. Скачайте подписанный установщик: **[Deloist-Setup.exe](https://github.com/deloist/deloist/releases/latest/download/Deloist-Setup.exe)** (WebView2 встроен в Windows 11).
 2. Запустите и подключите любую модель: **бесплатные тарифы** (NVIDIA, Groq, Google AI Studio, OpenRouter, Z.ai), **локальные Ollama / LM Studio**, **свою подписку или API-ключ ChatGPT / Claude / Gemini / DeepSeek** либо баланс Deloist.
 3. Поставьте готового бота или навык из каталога в один клик и дайте первую задачу текстом или голосом.
 
 ### Linux (бета)
-- **Десктоп-приложение** (нужен WebKitGTK 4.1): [Deloist-linux-x86_64.tar.gz](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-linux-x86_64.tar.gz)
-- **Сервер без окна** (`deloist --server`): [deloist-server-linux-x86_64.tar.gz](https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/deloist-server-linux-x86_64.tar.gz)
+- **Десктоп-приложение** (нужен WebKitGTK 4.1): [Deloist-linux-x86_64.tar.gz](https://github.com/deloist/deloist/releases/latest/download/Deloist-linux-x86_64.tar.gz)
+- **Сервер без окна** (`deloist --server`): [deloist-server-linux-x86_64.tar.gz](https://github.com/deloist/deloist/releases/latest/download/deloist-server-linux-x86_64.tar.gz)
 - Контрольные суммы публикуются в `SHA256SUMS-linux.txt` в каждом релизе.
 
 Обновления проверяются цифровой подписью и устанавливаются в один клик внутри программы.
@@ -286,14 +286,14 @@ Windows 10/11 — основная платформа. Для Linux x86_64 в к
 ## Лицензия и открытое расширение для браузера
 
 - **Расширение для Chrome и Edge** в папке [`extension/`](extension) открыто под **[MIT License](extension/LICENSE)** — можно проверить каждую строчку кода.
-- **Десктоп-приложение Deloist** в [Releases](https://github.com/gordidima-rgb/deloist-agent/releases) — проприетарное ПО, **бесплатное для любого использования, включая бизнес**, по [условиям использования Deloist](https://deloist.ru/legal/offer) (см. [LICENSE](LICENSE)).
+- **Десктоп-приложение Deloist** в [Releases](https://github.com/deloist/deloist/releases) — проприетарное ПО, **бесплатное для любого использования, включая бизнес**, по [условиям использования Deloist](https://deloist.ru/legal/offer) (см. [LICENSE](LICENSE)).
 - Лицензии сторонних компонентов: [NOTICE](NOTICE) и [`THIRD_PARTY/`](THIRD_PARTY).
 
 ## История звёзд
 
 Если Deloist экономит вам время — поставьте ⭐ репозиторию, это помогает проекту расти.
 
-[![Star History Chart](https://api.star-history.com/svg?repos=gordidima-rgb/deloist-agent&type=Date)](https://star-history.com/#gordidima-rgb/deloist-agent&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=deloist/deloist&type=Date)](https://star-history.com/#deloist/deloist&Date)
 
 <div align="center">
 <sub>© 2026 Deloist · <a href="https://deloist.ru">deloist.ru</a> · Логотипы провайдеров принадлежат их владельцам и показаны только для обозначения интеграций</sub>
