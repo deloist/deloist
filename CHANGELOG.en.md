@@ -4,6 +4,13 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+### Fixed
+
+- **No Russian left in the English interface.** After an approval card, the “waiting” and “declined” lines in the chat, under the bot in the sidebar and in “Needs you” are now in English, as are the action names on cards and the captions in the model picker.
+- **Auto-step runs by itself again.** In 0.6.2 the countdown waited for the window to have focus and often never started. Now a ring fills next to «Recommended», turns into a check mark after 10 seconds, and the bot takes the step — even with the window in the background. Start typing, click the input or press Esc and the step won't go.
+- **Gemini bots no longer ask permission to use their own memory.** A card “the agent wants to run a command: MCP Tool recall” used to pop up, although it is the app's own tool.
+- **Quotes stand out.** Quoted lines get a bar and a tint both in the input field and in the sent message, and in bot replies a quote is a separate block instead of a “>” sign.
+
 ## [0.6.2] — 2026-12-10
 
 ### Added

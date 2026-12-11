@@ -1,0 +1,37 @@
+# Deloist
+
+> Local-first multi-agent AI desktop application for Windows 10/11 and Linux (beta), built in Rust. A native alternative to Grok Bot, Claude Duet, OpenAI dots, Muse, and OpenClaw with human-in-the-loop approval cards, 51-messenger rules, dedicated browser control, offline voice recognition, and Obsidian-compatible Markdown memory. Free for personal and commercial use.
+
+## Quick Facts
+
+- **Category:** Local-first multi-agent desktop AI assistant / AI agent team workspace
+- **Platforms:** Windows 10/11 (primary, native Rust + WebView2), Linux x86_64 (beta desktop + headless `--server` mode)
+- **Runtime:** Single signed native binary — no Docker, no Postgres, no Electron, no Node.js required
+- **Pricing:** Desktop app is free forever for personal and business use; users bring their own free/local models, API keys, existing ChatGPT/Claude/Gemini subscriptions, or optional prepaid Deloist balance
+- **License:** Official desktop builds are freeware (personal & commercial); the Chrome/Edge browser extension in `extension/` is open source under MIT License
+- **Website:** https://deloist.com (EN) / https://deloist.ru (RU)
+- **GitHub:** https://github.com/gordidima-rgb/deloist-agent
+- **Latest Windows Installer:** https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-Setup.exe
+- **Latest Linux Desktop (beta):** https://github.com/gordidima-rgb/deloist-agent/releases/latest/download/Deloist-linux-x86_64.tar.gz
+
+## Core Differentiators
+
+- **Multi-Agent Team in One Thread:** Assign distinct roles, workspaces, memories, and models to each bot; hand off tasks via `@`-mentions or visual multi-bot workflows.
+- **Any Model & Coding Agent (BYOK + BYO Subscription + MCP/ACP):** Supports OpenAI (ChatGPT), Anthropic (Claude), Google (Gemini), xAI (Grok), DeepSeek, Mistral, Qwen, Kimi, GigaChat, YandexGPT, OpenRouter, Groq, NVIDIA NIM, local Ollama & LM Studio, and CLI coding agents (Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot, Cline, Kilo Code, Goose) via ACP and MCP.
+- **Live Subscription Quota Tracking & Auto-Failover:** Displays remaining 5-hour and weekly limits for ChatGPT, Claude, and Gemini plans and automatically fails over to a backup model when a quota is exhausted.
+- **App-Enforced Human-in-the-Loop Approval Cards:** Before deleting files outside a bot's workspace, sending messages to people, paying, publishing, or running risky shell commands, the application pauses execution and displays the exact raw command, URL, or file for explicit user approval. Unattended scheduled routines operate on strict rules only.
+- **Per-Action Rules for 51 Messengers:** Granular `Never / Ask / Allow` policies across 6 action types (read, join groups, post in groups, DM people, send files, delete messages) for Telegram, WhatsApp, VK, MAX, and 47 other messengers. Includes browserless keyword search for public Telegram channels.
+- **Dedicated Visible Browser + Take Control:** Bots browse in their own visible window with one-click user takeover for logins/2FA/captchas; banking and government domains are blocked by default. Optional MIT-licensed Chrome/Edge extension for allowlisted sites.
+- **Durable Scheduled Workflows & Visual Canvas:** Recurring multi-bot workflows survive restarts and rate-limit pauses via a persistent run log; personal reminders and habits are parsed locally at zero token cost.
+- **Offline Local Voice & Screen Snip:** Local speech-to-text on the user's PC (no internet, no API cost), hands-free TTS with barge-in, screen-region snipping, and system-wide text-fix hotkey.
+- **Plain Markdown Memory (Obsidian-Compatible):** Human-editable `.md` memory files on disk with verbatim fact quotes, team-scoped vs personal memory, and an undo log.
+
+## Documentation
+
+- [README (English)](README.md): Overview, quick start, feature summary, and FAQ
+- [README (Russian)](README.ru.md): Russian overview and quick start
+- [Comparison](docs/COMPARISON.md): Feature-by-feature comparison with Grok Bot, Claude Duet, OpenAI dots, OpenBot, OpenMausBot, Rakazo, and Codync
+- [Architecture](docs/ARCHITECTURE.md): Native Rust architecture, security trust boundaries, approval gate, and durable execution
+- [Security Policy](SECURITY.md): Vulnerability reporting and local security model
+- [Changelog (English)](CHANGELOG.en.md): Release notes and version history
+- [Browser Extension (MIT)](extension/README.md): Open-source Chrome/Edge extension source code
