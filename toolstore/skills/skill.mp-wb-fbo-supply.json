@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "skill.mp-wb-fbo-supply",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Поставка WB FBO по складам",
+    "en": "WB FBO supply by warehouse"
+  },
+  "summary": {
+    "ru": "Считает, сколько и на какой склад Wildberries везти по скорости продаж и остаткам, и готовит файлы для кабинета.",
+    "en": "Works out how much to ship to which Wildberries warehouse from sales speed and stock, and prepares files for the cabinet."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "request_secret",
+      "ask_user",
+      "write_file",
+      "read_file",
+      "csv_append",
+      "csv_query"
+    ],
+    "triggers": {
+      "ru": [
+        "поставка на вб",
+        "поставку на вб",
+        "поставка на wildberries",
+        "поставка вайлдберриз",
+        "распредели по складам вб",
+        "сколько везти на вб",
+        "пополни склады вб",
+        "поставка fbo вб"
+      ],
+      "en": [
+        "wb fbo supply",
+        "wildberries supply",
+        "supply to wildberries",
+        "how much to ship to wb",
+        "distribute stock across wb warehouses"
+      ]
+    },
+    "body": "Key (request_secret): WB_API_TOKEN (Authorization, no Bearer). JSON via write_file + curl -d @body.json; big replies to files. WB FBO supply plan. The WB API does NOT create FBO supplies (only read and plan): produce files, the person creates the supply in the seller cabinet. GET /api/v1/acceptance/coefficients is dead (404), so acceptance coefficients are not available: tell the person to check them in the cabinet.\nDemand: GET statistics-api.wildberries.ru/api/v1/supplier/sales?dateFrom=<30 days ago>&flag=0 (follow dateFrom of the last row; kept 90 days). Includes FBS; use the buyer region (oblastOkrugName), not the shipping warehouse. Daily rate per sku per region = units/30 (skip returns).\nStock: supplier/stocks is retired; use async GET seller-analytics-api.wildberries.ru/api/v1/warehouse_remains (1/min) -> /tasks/{id}/status -> /download. In transit: POST supplies-api.wildberries.ru/api/v1/supplies {statusIDs 1-4}, GET /api/v1/supplies/{id}/goods; ignore requests stuck >90 days.\nWarehouses: GET supplies-api.../api/v1/warehouses; acceptance: POST /api/v1/acceptance/options (barcodes+qty; box vs mono-pallet). One box-accepting anchor warehouse per region; names changed 09.11.2026, match by id. Costs: GET common-api.wildberries.ru/api/v1/tariffs/box, GET supplies-api.../api/v1/transit-tariffs.\nNeed = ceil(rate*horizon (60 days)) - stock - in transit, minimum batch per warehouse chosen with the person, rounded to box size.\nOutput per warehouse: supply csv (barcode, quantity) and boxes csv (barcode, qty, box no.); one summary (article, total). Show totals via ask_user. WB's own cabinet recommendation uses forecasts and is higher than a facts-based plan."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

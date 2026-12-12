@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "skill.mp-claims",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Претензии и компенсации маркетплейсам",
+    "en": "Marketplace claims and compensation"
+  },
+  "summary": {
+    "ru": "Находит утерянный или повреждённый товар и неоплаченные суммы, собирает доказательства и готовит обращение в поддержку.",
+    "en": "Finds lost or damaged goods and unpaid sums, collects evidence and drafts the support ticket."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "request_secret",
+      "ask_user",
+      "write_file",
+      "read_file",
+      "csv_query",
+      "browser_nav",
+      "browser_page",
+      "browser_human"
+    ],
+    "triggers": {
+      "ru": [
+        "претензия маркетплейсу",
+        "претензии маркетплейс",
+        "компенсация за потерянный товар",
+        "потерян на складе",
+        "потеряли товар",
+        "потеряли на складе",
+        "компенсация за товар",
+        "компенсацию за товар",
+        "повредили товар",
+        "недостача на складе",
+        "расхождение при приёмке",
+        "расхождение при приемке"
+      ],
+      "en": [
+        "claim compensation",
+        "lost at warehouse",
+        "damaged at warehouse",
+        "warehouse shortage",
+        "acceptance discrepancy",
+        "marketplace claim"
+      ]
+    },
+    "body": "Claims for goods lost/damaged at a marketplace warehouse and for unpaid sums. Evidence first, ticket second.\nKeys: WB_API_TOKEN (Supplies, Analytics, Finance scopes), OZON_CLIENT_ID, OZON_API_KEY. Bodies via write_file + -d @body.json.\nShipped vs accepted:\n- WB: POST supplies-api.wildberries.ru/api/v1/supplies (list), GET /api/v1/supplies/{id} (see the discrepancies field), GET /api/v1/supplies/{id}/goods (vendorCode, quantity).\n- Ozon FBO: POST /v3/supply-order/list, then POST /v3/supply-order/get for the chosen orders; compare ordered and accepted quantity per article.\nMoney side: WB weekly report (POST finance-api.wildberries.ru/api/finance/v1/sales-reports/detailed {\"dateFrom\",\"dateTo\",\"limit\":100000,\"rrdid\":0}, 1 request/min) shows compensations and deductions per article; Ozon accruals POST /v1/finance/accrual/by-day {\"date\":\"..\"} (pause 0.3 s) with names from POST /v1/finance/accrual/types: look for inbound shortage/surplus and compensation types. Stock history: WB GET seller-analytics-api/api/v1/warehouse_remains (async: order task, poll status, download; 1 request/min).\nA claim is ready only when you have: supply or posting number, article and barcode, quantity shipped / accepted / missing, dates, what the marketplace paid (if anything), the amount claimed (units x cost price or sale price per the marketplace rules; ask_user which), and attachments the person owns (shipment documents, packing photos, acceptance act). Missing evidence: list exactly what to collect, do not file without it.\nNever state claim deadlines or compensation formulas from memory: read the current rules page in the cabinet or official help (web_fetch) and quote the date you read it.\nDraft the ticket: facts in order, numbers, one clear request. Show it to the person; file it in the seller cabinet support section with browser_* only after ask_user approval. Save a tracking csv (claim id, date, amount, status) and re-check on the next run."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

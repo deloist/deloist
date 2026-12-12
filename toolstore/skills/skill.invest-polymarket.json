@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "skill.invest-polymarket",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "invest",
+  "tier": "verified",
+  "title": {
+    "ru": "Polymarket: рынки и вероятности",
+    "en": "Polymarket: markets and odds"
+  },
+  "summary": {
+    "ru": "Читает открытые рынки предсказаний Polymarket: вопрос, вероятность по ценам, объём и условия закрытия. Только чтение.",
+    "en": "Reads open Polymarket prediction markets: question, price-implied odds, volume and resolution terms. Read only."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "web_fetch",
+      "csv_query",
+      "write_file"
+    ],
+    "triggers": {
+      "ru": [
+        "polymarket",
+        "полимаркет",
+        "рынок предсказаний",
+        "рынки предсказаний"
+      ],
+      "en": [
+        "polymarket",
+        "prediction market",
+        "prediction markets"
+      ]
+    },
+    "body": "Polymarket, read only: no wallet, no keys, no orders.\nPublic API, no key (web_fetch):\n- Search: https://gamma-api.polymarket.com/public-search?q=TEXT&limit_per_type=5 (events with their markets).\n- List: https://gamma-api.polymarket.com/markets?active=true&closed=false&order=volume24hr&ascending=false&limit=20 (also offset, tag_id, slug).\nMarket fields: question, outcomes and outcomePrices (both JSON strings: parse them), volume, volume24hr, liquidity, endDate, description (resolution rules), umaResolutionStatus.\nHow to read: the price of Yes (0..1) is the market's implied probability, not a fact and not a forecast of yours. Always show question, odds, 24h volume, liquidity and end date.\nWarn when: volume or liquidity is thin (odds easy to move), the end date is close, the rules are narrow or the resolution is disputed. Read description before judging a market.\nSeveral markets on one event: sum of Yes prices can differ from 1; say it, do not average them.\nIf the API does not open from the person's country, say so; do not look for ways around a block.\nReport odds and how they changed, with scenarios and uncertainty. Do not tell the person to bet or what to bet on.\nEnd every investment answer with one line, translated literally into the person's language: \"Not an individual investment recommendation. Decisions and risks are yours.\""
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

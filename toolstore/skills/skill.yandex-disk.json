@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "skill.yandex-disk",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "dev",
+  "tier": "verified",
+  "title": {
+    "ru": "Яндекс Диск",
+    "en": "Yandex Disk"
+  },
+  "summary": {
+    "ru": "Файлы на Яндекс Диске: список, чтение, загрузка. Сначала папка клиента на компьютере, потом rclone, браузер только для входа.",
+    "en": "Files on Yandex Disk: list, read, upload. The desktop client folder first, then rclone, the browser only for sign-in."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "read_file",
+      "write_file",
+      "request_secret",
+      "ask_user",
+      "browser_human"
+    ],
+    "triggers": {
+      "ru": [
+        "яндекс диск",
+        "яндекс.диск",
+        "яндексдиск",
+        "на диске",
+        "с диска",
+        "на яндекс диск",
+        "yadisk",
+        "rclone"
+      ],
+      "en": [
+        "yandex disk",
+        "yandex.disk",
+        "yadisk",
+        "rclone"
+      ]
+    },
+    "body": "Yandex Disk. Try the routes in this order; stop at the first that works.\n1. Desktop client folder (no sign-in, no GUI): look for a synced folder (`%USERPROFILE%\\YandexDisk`, `Yandex.Disk`). Read and write it with ordinary file tools. A file that is empty or fails to open may be online-only: open it once, wait, retry; still failing, say so.\n2. rclone (server, or no client): find the binary yourself (`where rclone`, `which rclone`, `~/bin`, `/usr/local/bin`, a non-interactive shell has a short PATH) and the remote (`rclone listremotes`, usually `yandex:`). Read-only first: `rclone about yandex:` then `rclone lsf yandex:Folder --max-depth 1`. Download with `rclone copy yandex:path ./own-folder` (never over existing files); upload only when asked.\n3. Browser or computer control: only for the one-time sign-in. A sign-in form still on screen means NOT signed in, whatever the task status says. Never use it for daily work.\n\n`410 Gone` on `/v1/disk/resources`: tokens made with rclone's built-in client_id are refused. Compare `about` and `lsd`: `about` works but `lsd` gives 410 means the token must be reissued from the person's own app (oauth.yandex.ru, scopes disk:read, disk:write, disk:info). No remote at all: same. The person creates the remote with `rclone config` in their own terminal; the client secret and the confirmation code go in only through request_secret or their own typing, never into chat or a file you write. Do not call the REST API directly.\n\nRules: list and read freely. ask_user before delete, move, overwrite, `rclone sync`/`purge`, sharing a public link, or touching a backup folder. Cyrillic paths: write scripts with write_file, not a shell heredoc. Say which route you used and what you did not verify."
+  }
+}

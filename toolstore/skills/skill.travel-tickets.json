@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "skill.travel-tickets",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "personal",
+  "tier": "verified",
+  "title": {
+    "ru": "Билеты: поезд, самолёт, автобус",
+    "en": "Tickets: train, plane, bus"
+  },
+  "summary": {
+    "ru": "Общий порядок: что спросить, как сравнить варианты, как подтвердить и довести бронь до оплаты. Платите вы.",
+    "en": "The common flow: what to ask, how to compare options, how to confirm and take the booking up to payment. You pay."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "browser_nav",
+      "browser_page",
+      "browser_mouse",
+      "browser_keyboard",
+      "browser_human",
+      "ask_user",
+      "list_passengers",
+      "get_passenger"
+    ],
+    "triggers": {
+      "ru": [
+        "билет на поезд",
+        "билеты на поезд",
+        "билеты ржд",
+        "билет ржд",
+        "авиабилет",
+        "билет на самолёт",
+        "билет на самолет",
+        "билет на автобус",
+        "билеты на автобус",
+        "нижнее место",
+        "плацкарт",
+        "купить билет",
+        "забронируй билет"
+      ],
+      "en": [
+        "train ticket",
+        "plane ticket",
+        "flight ticket",
+        "bus ticket",
+        "book a train",
+        "book a flight",
+        "lower berth"
+      ]
+    },
+    "body": "Book train, plane and bus tickets in Russia. The person pays; you never type card data.\nSite walkthroughs are separate skills: skill.travel-rail, skill.travel-avia, skill.travel-bus (find_tool). Read the one for the mode first.\nFirst ask (one ask_user): from, to, date (and return), passengers with ages, seat wishes (lower berth, near or far from the toilet, compartment or open-plan, window, together) and the priority: price or time.\nCompare at least two sources (the carrier and one aggregator). Show up to 3 options in a table: times, duration, price, seats left, terms. Prices on cards are \"from\": quote the total of the exact seats.\nShow results in the app with show_dashboard (read_help, charts section, first time): a trips block for the options, a seatmap block for the car before the person picks, a ticket block after booking. Say in words only what the cards do not show.\nPassengers: call list_passengers first; the person may have saved people with a relation (wife, kids, boss). Match \"me and my wife\" to them and confirm the names. Need a document: get_passenger (the person sees a card; pass site and only the fields the form needs). Not saved: ask via ask_user and tell them they can add the person under Settings > Passengers. Document data goes only into the booking form: never into files, memory or chat. Sign-in, SMS code, captcha: browser_human.\nBefore the last button before payment, ask_user with the exact summary: route, date and times, train or flight, car and seats, passengers, total price, refund terms. If the total differs from what was approved, ask again.\nOn the payment page stop and hand over with browser_human: the person pays. Tell the hold time shown on the page; after it the seats go back. Then send the order number.\nRules:\n- Never pay and never enter card data.\n- Only carrier sites and well-known agencies.\n- No \"suits you best\": give facts and the cheapest and fastest."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [
+      "browser"
+    ],
+    "sites": []
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "skill.post-tiktok",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "marketing",
+  "tier": "verified",
+  "title": {
+    "ru": "Ролик в TikTok",
+    "en": "TikTok video"
+  },
+  "summary": {
+    "ru": "Ролик в TikTok через TikTok Studio: подпись, публикация сразу или по расписанию.",
+    "en": "A video to TikTok via TikTok Studio: caption, post now or scheduled."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "browser_nav",
+      "browser_page",
+      "browser_mouse",
+      "browser_keyboard",
+      "browser_human",
+      "ask_user"
+    ],
+    "triggers": {
+      "ru": [
+        "тикток",
+        "тик ток",
+        "тиктока"
+      ],
+      "en": [
+        "tiktok",
+        "tik tok"
+      ]
+    },
+    "body": "How to post a TikTok video:\n1. Open https://www.tiktok.com/tiktokstudio/upload (browser_nav). Sign-in needed — browser_human.\n2. A banner saying the video you were editing was not saved means an unfinished earlier upload: ask the person whether to discard it.\n3. File input → browser_page upload with the video from your folder. Uploads can be slow: wait (browser_page wait) and check by snapshot that the file name is in the form.\n4. Caption: the description field, hashtags inside the text.\n5. Scheduled: the \"Schedule\" switch → date and time. TikTok accepts only minutes divisible by 5: round the time and tell the person. Right now — \"Post\".\n6. Check caption, date and time, press the bottom button and confirm by snapshot it was accepted; send the profile or video link.\n\nRules:\n- Sign-in, code or captcha: browser_human, the person does it. Never type passwords or bypass checks.\n- Upload only files from your folder; no file — ask the person to send it.\n- Before the final button confirm account, text, file and time with ask_user, unless this exact post was approved.\n\nRules:\n- Sign-in, code or captcha: browser_human, the person does it. Never type passwords or bypass checks.\n- Upload only files from your folder; no file — ask the person to send it.\n- Before the final button confirm account, text, file and time with ask_user, unless this exact post was approved."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [
+      "browser"
+    ],
+    "sites": []
+  }
+}

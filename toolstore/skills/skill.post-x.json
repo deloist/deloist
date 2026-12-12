@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "skill.post-x",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "marketing",
+  "tier": "verified",
+  "title": {
+    "ru": "Пост в X (Twitter)",
+    "en": "Post to X (Twitter)"
+  },
+  "summary": {
+    "ru": "Пост или тред в X с картинкой, сразу или по расписанию, в браузере бота.",
+    "en": "A post or thread on X with an image, now or scheduled, in the bot browser."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "browser_nav",
+      "browser_page",
+      "browser_mouse",
+      "browser_keyboard",
+      "browser_human",
+      "ask_user"
+    ],
+    "triggers": {
+      "ru": [
+        "твиттер",
+        "твит",
+        "x.com",
+        "пост в x",
+        "пост в икс",
+        "тред в x"
+      ],
+      "en": [
+        "twitter",
+        "tweet",
+        "x.com",
+        "post on x",
+        "thread on x"
+      ]
+    },
+    "body": "How to post on X:\n1. Open https://x.com/compose/post (browser_nav open). Check in the snapshot that the right account is signed in; if not, ask the person.\n2. Click into the text box before typing: if focus is elsewhere, Latin letters fire X hotkeys (like, repost).\n3. Image or video: find the file input next to the media button in the snapshot and upload with browser_page upload. Wait for the preview.\n4. Thread: the \"+\" button adds the next post.\n5. Scheduled: the calendar icon in the composer → date and time → \"Confirm\". The main button then reads \"Schedule\" — check that before pressing. Right now — the \"Post\" button.\n6. After posting open the post and send the link; a scheduled one is listed under \"Unsent posts\".\n\nRules:\n- Sign-in, code or captcha: browser_human, the person does it. Never type passwords or bypass checks.\n- Upload only files from your folder; no file — ask the person to send it.\n- Before the final button confirm account, text, file and time with ask_user, unless this exact post was approved.\n\nRules:\n- Sign-in, code or captcha: browser_human, the person does it. Never type passwords or bypass checks.\n- Upload only files from your folder; no file — ask the person to send it.\n- Before the final button confirm account, text, file and time with ask_user, unless this exact post was approved."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [
+      "browser"
+    ],
+    "sites": []
+  }
+}

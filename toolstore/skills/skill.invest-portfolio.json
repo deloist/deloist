@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "skill.invest-portfolio",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "invest",
+  "tier": "verified",
+  "title": {
+    "ru": "Разбор портфеля",
+    "en": "Portfolio review"
+  },
+  "summary": {
+    "ru": "Состав, концентрация и риски портфеля по данным брокера или выписки: факты и сценарии, без советов «что купить».",
+    "en": "Holdings, concentration and risks from broker data or a statement: facts and scenarios, no \"what to buy\" advice."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "mcp_call",
+      "read_file",
+      "csv_query",
+      "write_file",
+      "ask_user"
+    ],
+    "triggers": {
+      "ru": [
+        "мой портфель",
+        "разбор портфеля",
+        "разбери портфель",
+        "анализ портфеля",
+        "брокерский счёт",
+        "брокерский счет",
+        "состав портфеля",
+        "доходность портфеля"
+      ],
+      "en": [
+        "my portfolio",
+        "portfolio review",
+        "portfolio analysis",
+        "brokerage account",
+        "portfolio allocation"
+      ]
+    },
+    "body": "Portfolio review from broker data. You report facts, scenarios and risks; you never decide for the person.\nData: the broker connector the person already connected (mcp_call, read-only token) or a statement file they send. Neither: ask_user which. Never ask for a trading token here.\nSteps:\n1. Read positions, cash, currencies and recent operations of ONE account the person names. Note the data date and time.\n2. Table: instrument, quantity, price, value, share of portfolio, in one currency (the broker's own rate).\n3. Concentration: top 3 positions, sector and currency split, bond maturities, cash share.\n4. Return: take the broker's own figure and say what it includes. Never derive return from balance changes: deposits and withdrawals distort it.\n5. Risks as numbers: \"if this position falls 20%, the portfolio falls X%\"; upcoming coupons, dividends, maturities, offers.\n6. Ask the person about horizon and acceptable loss only to frame the scenarios.\nWording (law: personal investment advice is for licensed advisers only; a disclaimer does not cure it): never write \"suits you\", \"fits your goals or risk\", \"you should buy/sell/hold X\", never give a direction or size as advice. Describe data, scenarios, pros and cons; the decision is the person's. Do not build a risk profile of the person or rank instruments by it.\nPrices, indicators and backtests are analysis: present them as such. An order goes only through propose_order, with the instrument, side and size the person gave.\nEnd every investment answer with one line, translated literally into the person's language: \"Not an individual investment recommendation. Decisions and risks are yours.\""
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "skill.mp-china-landed-cost",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Себестоимость партии из Китая",
+    "en": "Landed cost of a batch from China"
+  },
+  "summary": {
+    "ru": "Считает полную себестоимость единицы товара из Китая по партиям: курс юаня на день оплаты, карго, комиссии.",
+    "en": "Computes the full per-unit cost of goods from China per batch: yuan rate on payment day, cargo and fees."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "ask_user",
+      "web_fetch",
+      "write_file",
+      "read_file",
+      "csv_append",
+      "csv_query"
+    ],
+    "triggers": {
+      "ru": [
+        "товар из китая",
+        "товары из китая",
+        "закупка в китае",
+        "закупка из китая",
+        "себестоимость из китая",
+        "себестоимость партии",
+        "курс юаня",
+        "карго из китая",
+        "1688",
+        "юан"
+      ],
+      "en": [
+        "goods from china",
+        "china purchase cost",
+        "landed cost",
+        "batch cost",
+        "yuan rate",
+        "china cargo",
+        "1688",
+        "taobao"
+      ]
+    },
+    "body": "Landed cost per unit for goods bought in China and sold on Ozon / Wildberries (WB). The result is the cost price used by the unit economics skill.\nAsk_user once for each batch (save in a CSV, one row per batch): payment date(s) and yuan amount per payment, goods price CNY, payment agent or bank fee %, China domestic delivery CNY, cargo or forwarder invoice RUB (and how it is charged: per kg, per m3 or by density), customs duty and VAT only if \"white\" delivery, ordered quantity, units damaged or short, extras per unit (packaging, labels, Chestny Znak codes, inspection, fulfilment acceptance).\nRules that change the number:\n- Convert each payment at the rate of ITS day, not today's. Official CBR rate: GET https://www.cbr.ru/scripts/XML_daily.asp?date_req=DD/MM/YYYY (windows-1251 XML, decimal comma; take CNY Value divided by Nominal; for a weekend use the next published date). If the agent or bank took its own rate, use the actual rubles debited: that is the real cost, and ask_user for it.\n- Allocate cargo by chargeable weight (the larger of actual and volumetric) or exactly as the forwarder invoiced, not by goods value: light bulky items otherwise look cheaper than they are.\n- Divide the TOTAL batch cost by sellable units (ordered minus short and damaged), not by ordered units.\n- Several batches of one article at different costs: report the cost of each batch and the weighted average of stock still on hand; use the weighted average for unit economics and re-compute after every new batch.\nTable per article: goods RUB, agent fee, delivery China, cargo, duty/VAT, extras, total, units, cost per unit, and the same with the current CBR rate to show currency risk. Report in files; show the person the assumptions (rate source, allocation method) before the totals. Never guess an invoice number: mark missing inputs and ask."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "skill.mp-returns",
+  "kind": "skill",
+  "version": "1.0.0",
+  "category": "business",
+  "tier": "verified",
+  "title": {
+    "ru": "Возвраты по артикулам и причинам",
+    "en": "Returns by article and reason"
+  },
+  "summary": {
+    "ru": "Разбирает возвраты по артикулам и причинам и находит те, что вызваны самой карточкой: размер, цвет, описание.",
+    "en": "Analyses returns by article and reason and spots those caused by the card: size, colour, description."
+  },
+  "source": {
+    "name": "Deloist",
+    "url": "https://deloist.ru",
+    "license": "Deloist",
+    "notice": "Copyright (c) 2026 Deloist. Written from scratch.",
+    "modified": false
+  },
+  "skill": {
+    "tools": [
+      "run_command",
+      "request_secret",
+      "ask_user",
+      "write_file",
+      "csv_append",
+      "csv_query"
+    ],
+    "triggers": {
+      "ru": [
+        "возвраты товара",
+        "возвраты по артикулам",
+        "причины возвратов",
+        "много возвратов",
+        "процент возвратов",
+        "процент выкупа",
+        "возвраты покупателей"
+      ],
+      "en": [
+        "returns analysis",
+        "return reasons",
+        "return rate",
+        "too many returns",
+        "buyer returns",
+        "returns by article"
+      ]
+    },
+    "body": "Returns by article and reason. Return rate = returns / units sold in the same period; compare articles of similar price, not the shop average.\nKeys: WB_API_TOKEN (Returns, Analytics, Statistics scopes), OZON_CLIENT_ID, OZON_API_KEY. Bodies via write_file + -d @body.json; responses to files, aggregate with csv_query.\nWB: GET returns-api.wildberries.ru/api/v1/claims (buyer return claims, only the last 14 days: collect weekly into a csv or history is lost). GET seller-analytics-api.wildberries.ru/api/v1/analytics/goods-return?dateFrom=&dateTo= (returns to the seller, up to 31 days). Sales and returns by date: GET statistics-api.wildberries.ru/api/v1/supplier/sales?dateFrom=.. (flag=0 by update date, 90 days stored).\nOzon: POST /v1/returns/list {\"filter\":{\"logistic_return_date\":{\"time_from\":\"<from>T00:00:00Z\",\"time_to\":\"<to>T23:59:59Z\"}},\"limit\":500,\"last_id\":0}, continue with last_id; rows carry posting_number, product and the return reason. Units sold for the denominator: POST /v1/analytics/data {\"date_from\",\"date_to\",\"metrics\":[\"ordered_units\",\"revenue\"],\"dimension\":[\"sku\"],\"limit\":1000,\"offset\":0} (other metrics are deprecated and fail).\nOutput: per article returns, rate, top 3 reasons, trend vs previous period. Card-caused = reasons about size, colour, \"not as described\", fit, material. For each such article compare the card: dimensions and sizes (WB content cards/list, Ozon POST /v3/product/info/list and /v4/product/info/attributes), photo colour vs real, description claims, negative review phrases. Propose the exact text/field fix. Changed mind and courier damage are not card-related.\nDo not edit cards in this skill without ask_user approval of the exact change. Write traps: WB cards/update overwrites the whole card (read, modify, send all); Ozon /v1/product/attributes/update patches only listed attributes, while /v3/product/import ignores attribute-only edits silently and wipes images and price if you omit them. Re-read after writing and report."
+  },
+  "requires": {
+    "apps": [],
+    "builtin": [],
+    "sites": []
+  }
+}
