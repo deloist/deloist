@@ -4,12 +4,39 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.6.3] — 2026-12-13
+
+### Added
+
+- **A new interface on the phone and the PC.** The whole app is rebuilt in a liquid glass style and works the same on a small and a large screen: chat, bots and teams, processes with their canvas (by mouse and finger), models, services and settings.
+- **Simple and Full views.** Simple keeps only the everyday things in sight, the rest is in the settings. Full puts the tools in the sidebar. Switch in “Settings → App”.
+- **The bot learns from its day by itself.** Once a day the bot rereads its conversations with you and packs what is useful on its own: a way of working you corrected or asked for more than once becomes a skill (a new one or an edit of its own), corrections and preferences go to memory. Nothing to confirm: the bot's chat gets a "Learned today" line with a small Delete next to a new skill and Undo next to an edit and what was remembered. Rules from "always / never" are only suggested: you add them to the rules yourself. Such a review puts scripts into a skill only for a bot with "Free hand"; for the others it saves the text alone. This review used to work only with a model by API; now a bot on a subscription (Claude, Codex, Gemini and other agents) does it itself in a quiet turn. The switch is "Insights from conversations" in the shared memory window; the "Ask first" mode of skill learning still keeps skills from being saved without you.
+- **Install it as an app** on iPhone, Android and PC, with its own icon and window.
+- **An online trial in the browser:** try a bot without installing anything, the chat opens straight away.
+- **“Where it runs”: this PC or the Deloist server.** A bot on the server is available from a browser and works with your computer off, and its routines and site watchers wake the server by themselves. Instructions, rules, memory and routines move with it; before the move you see what stays on the PC only, and the price.
+- **The server connects with one button**, with no codes or links. The switch appears when you are signed in to Deloist and the server is available to you.
+- **An Android app in RuStore**, as an update of the earlier Deloist app. A bot on the server notifies your phone about a card, a question, finished work or a failure.
+- **Skills are folders with scripts.** A skill can now keep references and scripts next to its text: the bot reads them by full path and runs them from the skill folder, and when it saves a skill it puts scripts in and writes a detailed working procedure - order of work, exact commands, paths, what to do on failure. A skill imported from Claude Code or Codex remembers its folder, so `references/` and `scripts/` stay available to the bot. Undo brings back the previous files, deleting a skill removes the folder the bot created and never touches an imported one. The skills screen shows the folder and the file count.
+- **Effects: Auto, Full or Light** — for weak computers and phones.
+
+### Changed
+
+- **A few things are not here yet.** Habits, the advanced process canvas, choosing the browser engine, “My main Chrome” and InstaBox come back in 0.6.4.
+- **The cloud says what only the desktop app can do:** no social posting or bot-protected sites there. In the online trial a link to the app takes the place of routines and watchers.
+
 ### Fixed
 
-- **No Russian left in the English interface.** After an approval card, the “waiting” and “declined” lines in the chat, under the bot in the sidebar and in “Needs you” are now in English, as are the action names on cards and the captions in the model picker.
-- **Auto-step runs by itself again.** In 0.6.2 the countdown waited for the window to have focus and often never started. Now a ring fills next to «Recommended», turns into a check mark after 10 seconds, and the bot takes the step — even with the window in the background. Start typing, click the input or press Esc and the step won't go.
-- **Gemini bots no longer ask permission to use their own memory.** A card “the agent wants to run a command: MCP Tool recall” used to pop up, although it is the app's own tool.
-- **Quotes stand out.** Quoted lines get a bar and a tint both in the input field and in the sent message, and in bot replies a quote is a separate block instead of a “>” sign.
+- **«Send now» no longer knocks the bot off its task.** With agents that can't take a message mid-work (Gemini, for example), «Send now» stopped the turn with «Stopped. Not going any further.» and the bot dropped the task for the new message. Now it carries on with the interrupted work, taking your message into account.
+- **Command output is readable.** On a Russian Windows, ping, dir and other programs produced replacement characters instead of letters.
+- **A bot no longer stays “working” on your phone or another PC:** the finished answer reaches paired devices.
+- **The microphone on the dock records again.**
+- **Auto-step runs by itself again**, even with the window in the background: a ring next to “Recommended” fills in 10 seconds. Start typing or press Esc and the step won't go.
+- **Gemini bots no longer ask permission to use their own memory.**
+- **“Always” is offered only for `.env` files;** other key files (`credentials.json`, `*.pem`, `*.key`) are allowed for this conversation only.
+- **No Russian is left in the English interface** after approval cards and in tool names.
+- **A tab opened after the app restarts** shows a clear “session ended” page instead of technical text.
+- **“Save as a process”** names the process after your request, not after the technical line that follows a card.
+- **No more "Quiet" flashing in the chat.** The bot's quiet memory work after a task ("[memory] The task is over…" and the answer "Quiet") was hidden from the history but showed in an open chat while it ran. The window no longer shows it at all; approval cards from it still arrive as before.
 
 ## [0.6.2] — 2026-12-10
 

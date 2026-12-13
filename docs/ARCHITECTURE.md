@@ -7,7 +7,7 @@ This document describes how **Deloist** runs a local-first multi-agent team on W
 ## 1. Native Desktop Runtime
 
 - **Core engine:** Written in **Rust** as a single native executable (`deloist.exe` on Windows, `deloist` / `deloist --server` on Linux x86_64).
-- **UI layer:** Native **WebView2** on Windows (ships with Windows 11) and **WebKitGTK 4.1** on Linux, rendering a lightweight JS + Svelte 5 interface with minimal RAM overhead compared to Electron.
+- **UI layer:** Native **WebView2** on Windows (ships with Windows 11) and **WebKitGTK 4.1** on Linux, rendering a lightweight React interface (the bot dock and the desktop pet use Svelte 5) with minimal RAM overhead compared to Electron.
 - **Background execution:** Closing the window minimizes Deloist to the system tray so scheduled routines, workflows, and background turns continue running.
 
 ---
