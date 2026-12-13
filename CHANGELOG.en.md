@@ -4,6 +4,31 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.6.4] — 2026-12-13
+
+### Changed
+
+- **Faster start:** the window no longer waits for the site to confirm the sign-in or reads whole conversations for the line under a bot; a spinner shows while the program opens.
+- **Answers are formatted again:** tables with borders, headings, lists and links with site logos.
+- The “Context” line sits under the input, without a button; rarely used sections of the side panel fold under “Settings and connections”.
+- **File changes are a card under the answer:** the files with added and removed lines; a press shows what changed. The “Restore” button is gone.
+- **The bot’s turns and actions are visible again:** what it said on the way stays in the answer, and the step list opens while it works.
+- **On a PC the bot in the header is large and expressive again,** and the “Full” view has its right panel back: profile, memory, goals, files.
+- **Choosing a model is simpler:** no filters, one company’s models stand together.
+- The conversation contents button sits beside the text, not over it.
+- “Read aloud” under an answer is an icon with a tooltip, like the other actions.
+
+### Added
+- **“Free hand”, “Auto-step”, the bot’s folders and the “Allowed in this conversation” shield are under the input again.**
+- **Mark text in an answer to get “Quote / Copy”:** quotes gather in the input as “> ” lines and go as one message. The separate “Quote” button under an answer is gone.
+- A broken-off turn can be resumed or cancelled right in the chat; answers show their time and how long they took again; your own messages have “Reply” and “Branch from here”.
+
+### Fixed
+- **The chat no longer jumps down while you read above,** and a draft with its picked files stays with its bot.
+- **Back in the chat of a working bot you see its steps and text so far, and the timer goes on;** a model reconnect no longer doubles the answer, long silences are explained.
+- A late answer to a bot’s question shows without service text; links and formatting work in your own messages; a path outside the bot’s folders opens in Explorer.
+- The backup model in the header, budget and watcher warnings, the “Auto-step” mark, and the size and icon of sent files are back.
+
 ## [0.6.3] — 2026-12-13
 
 ### Added
