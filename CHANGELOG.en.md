@@ -4,6 +4,28 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.6.5] — 2026-12-14
+
+### Changed
+
+- **The online version can be tried without signing up:** a guest gets 10 RUB, and when it runs out the balance window and the bot invite them to sign up for another 40 RUB.
+- **A calm first screen:** the bot's orb in the middle with a warm glow, three task cards and one glass input field; spare buttons are gone.
+- **The bot's modes are one button in the field (“Asks first”):** it holds “Free hand” and “Auto-step” with explanations; switches are orange when on.
+- **The model is chosen from the chat's “…” menu;** the header keeps one button.
+- **Phone:** long text takes the full width, the microphone steps aside while you type, the sidebar closes with a swipe.
+- The bot's folders and “Add folder” moved under “+”; the “Context” line sits under the field, a tap opens the numbers.
+- **“Where to start” is five steps that show the strengths:** a schedule, a team, a ready file, memory, the phone.
+- **No dead buttons in the online version:** no folders, bot screen or Google sign-in; where the desktop app is needed, it says so.
+
+### Fixed
+
+- **Two chats side by side:** the right chat's menus open above its own field, not the left one.
+- The “+” menu no longer covers the input field; “Camera” shows on touch screens only.
+- **Dark theme:** Discord and Slack icons are visible, faint captions are readable.
+- With the settings list open the sidebar no longer cuts off the title or cards.
+- The model window has no duplicate rows and names the model properly.
+- The “No connection” picture shows offline; file search takes the full width; an empty chat has no second avatar.
+
 ## [0.6.4] — 2026-12-13
 
 ### Changed
