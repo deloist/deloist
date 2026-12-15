@@ -4,6 +4,29 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.6.6] — 2026-12-15
+
+### Changed
+
+- **A new language screen:** the living orb with a warm glow and two buttons; one press takes you on.
+- **The desktop dock has the new look:** the same bots, chat, voice and answer cards in the glass style and the theme colours; the dock buttons appear on hover.
+- “Read answers aloud” is gone from the dock chat menu: it never read anything. The “Read aloud” button under an answer works.
+
+### Fixed
+
+- **Cyrillic in bot commands is no longer garbled:** file names and output read as they are, including typographic quotes and dashes.
+- **Images:** the bot no longer thinks the service is off when the Deloist plan is drawing; without a service it tells you what to do.
+- **A key never goes to a site as its name instead of its value:** such a command is stopped and the bot runs it the right way.
+- **Long object numbers (ads, for example) are no longer mangled in requests:** a rounded number is not sent, so the bot will not change the wrong object.
+- **A service request says where it failed:** no such address, no connection, no reply in time, a wrong key, or you refused.
+- **Switching engines no longer loses the work done:** if a turn breaks, its actions stay in the chat, and the next engine gets the files read and changed, the open plan items and the finished steps.
+- **A bot names the engine it actually runs on:** the settings it reads now show its own model and fallbacks, not the team-wide model.
+- **A routine after the computer slept** knows which scheduled time it is reporting for. Of the missed times only the latest one runs, so yesterday’s run is no longer lost because the one before it is more than 12 hours late.
+- **A task with a file no longer reaches a teammate as a bare title:** the sending bot is refused right away and adds what to do with the file; the reply for a handed-over task shows the text length and the file list.
+- Tasks waiting for a limit to reset are no longer reported as “interrupted by a program restart”: they are paused and will continue on their own.
+- The “3 open tasks already” refusal now names the tasks holding the slots; when a question hits a teammate’s limit, the bot learns that a task can be handed over and will arrive after the reset.
+- A bot now knows in advance that it cannot call a helper in a task from another bot, so it no longer wastes a call.
+
 ## [0.6.5] — 2026-12-14
 
 ### Changed
