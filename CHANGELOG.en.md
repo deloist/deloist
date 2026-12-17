@@ -4,6 +4,38 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.6.7] — 2026-12-17
+
+### Added
+
+- **The Habits tab is back in Tasks.**
+- **A team menu in the sidebar:** team settings and “Add a bot” in one place.
+- **Clicking a bot's orb opens its look and name.** Moving a bot to another team is in the bot's “…” menu in the list.
+- Suggested starting tasks get a sign that matches their meaning — over 50 situations.
+- **Settings → Program → Tools has the screens lost in the move to the new interface back:** the bot browser engine (Chrome, Obscura, Moli, with download and removal), the Deloist extension in your own Chrome (connect, code, mode per bot, browser choice when both Chrome and Edge are found) and the free server (sign-in with a code, placing bots, update and removal). PC only.
+
+### Changed
+
+- **The Deloist plan counts in credits instead of rubles:** the balance, model prices, the dock's limits, today's spending, bot budgets and the cloud server's price are shown as “124.37 credits”; the program learns what a credit costs from the site. The top-up window is clearer: an amount slider on top (rubles, credits and discount at once) and six packages below with up to 15% off. “What are credits?” is a short four-step guide that opens by itself the first time you look at the balance.
+- **A calmer sign-in:** no separate language screen — switch the language in the sign-in window; glass only on the field and the “Get code” button. The offer is accepted with the code, and consent to data processing is asked only when Deloist is chosen.
+- **Settings are one row of tabs** under the title (this bot, the program, profile, balance, models, services and more). On a PC the program opens in the Full view, a new install too.
+- **A wider chat column,** the bot's messengers moved to the header: a messenger's dot is lava when connected and dark when signed out.
+- “Bot screen” is now called “Bot browser”.
+- The “Remembered” card shows a ring for 30 seconds and then folds into one quiet line.
+- Deloist plan: one model at every level.
+- The desktop dock: orbs stand without a pale backing; unread dots and the limit ring show on any wallpaper.
+
+### Fixed
+
+- **Old “Waiting for the human's decision on: action” notes no longer pile up in a bot's chat:** a turn whose card is already gone (the decision came as a message, the chat was cleared) is closed instead of hanging in “Needs you” for weeks. Such records from earlier versions are closed when the program starts.
+- **When Antigravity runs out of quota the bot waits for the reset** instead of saying “the agent refused to carry out the request” and pausing the routine as an unknown error. “reset in 2 days, 21 hours” is understood too.
+- Claude's plan limit (“You've hit your 5-hour limit”) counts as a limit, and “Can't reach the API server” as a dropped connection: the bot waits or retries instead of failing.
+- **No Windows notification pops up for the chat you have open.**
+- The context percentage is the share of the model's window, not of the compaction budget.
+- The sign-in card names the agent and says where to sign in.
+- The trial gift is called “5 credits”, not “40 rubles”; the phone in the profile is shown in the usual format.
+- Which screens are used is counted again (anonymously): after the move to the new interface the count had been silent since 0.6.3.
+
 ## [0.6.6] — 2026-12-15
 
 ### Changed
