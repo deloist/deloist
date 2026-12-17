@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "serial": 21,
+  "serial": 22,
   "items": [
     {
       "id": "skill.broker-market-data",
@@ -209,7 +209,7 @@
     },
     {
       "id": "skill.mp-ads",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": {
         "ru": "Реклама на WB и Ozon",
         "en": "Advertising on WB and Ozon"
@@ -243,7 +243,7 @@
         ]
       },
       "path": "skills/skill.mp-ads.json",
-      "hash": "9d9830131d7439ad6b9e41fb229eaedcf204be9ab04dffbc2f8927805740b85c"
+      "hash": "db571bfb11e4396b934bf4589c0071594ac9c0bdf4b7a22a62b1f84c473b28d5"
     },
     {
       "id": "skill.mp-api-changes",
@@ -960,7 +960,7 @@
     },
     {
       "id": "skill.mp-returns",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": {
         "ru": "Возвраты по артикулам и причинам",
         "en": "Returns by article and reason"
@@ -989,7 +989,7 @@
         ]
       },
       "path": "skills/skill.mp-returns.json",
-      "hash": "e52d043f827f8913107a314329dc7e5151a18875e3113aea4d3761ba14ac3b58"
+      "hash": "a4130fefcab3e3f99472f0bfa38d2f80f18437e43ce58b595571ac0ccbbb5b00"
     },
     {
       "id": "skill.mp-review-insights",
@@ -1268,7 +1268,7 @@
     },
     {
       "id": "skill.mp-wb-penalties",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": {
         "ru": "Штрафы и удержания WB",
         "en": "WB penalties and deductions"
@@ -1300,7 +1300,7 @@
         ]
       },
       "path": "skills/skill.mp-wb-penalties.json",
-      "hash": "fadc1ae0af1578cf88cccc49dc22cfac02b3553451a6b8798973fead3ba08aed"
+      "hash": "53664e441d2cc057e01bdfcca15338e5e3cbb2187d3579e2a240d979c9bb0fd4"
     },
     {
       "id": "skill.mp-yandex-market",
