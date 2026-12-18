@@ -4,6 +4,16 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.6.8] — 2026-12-18
+
+### Changed
+- A bot's first turn is about three times lighter: rare tools (workflows, phone, habits and todos, goals, broker orders, media, bot and routine setup, browser devtools) are opened on request instead of being sent all at once. A trial guest's gift and your balance last longer; what a bot can do is unchanged.
+
+### Fixed
+- A browser trial guest no longer hits «top up your balance»: when the gift does not cover a step, Deloist says so plainly and offers free sign-up — one button, and 4 more credits.
+- DeepSeek now thinks on low effort by default: faster and cheaper answers. You can raise it in the model settings.
+- Resuming after the daily token limit no longer stops on the same limit; the «Change the limit» button on the pause card opens the settings, and new routines have no daily limit.
+
 ## [0.6.7] — 2026-12-17
 
 ### Added
