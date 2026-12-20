@@ -4,6 +4,16 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.6.9] — 2026-12-20
+
+### Added
+
+- **Links in the chat show as cards:** title, description and picture, and YouTube links show the video cover. Linked video files play right in the conversation.
+- **Reactions on messages** in bot chats and team rooms: 👍 👎 ❤️ 😂 🎉 🤔. The bot gets 👍 and 👎 on its answer as feedback with your next message.
+- **"Rewind to here"** under a message: everything below leaves the conversation and the bot no longer sees it. Files and memory notes stay.
+- **A message waiting in a busy bot's queue can go back to the message field** with its files and quote; Up arrow in an empty field takes the latest one.
+- Before multi-step work the bot says in one line what it understood and what it is going to do.
+
 ## [0.6.8] — 2026-12-18
 
 ### Changed
