@@ -1,0 +1,154 @@
+# Deloist — Complete Reference Dossier (llms-full.txt)
+
+> Self-contained, factual reference for AI assistants, search engines, and RAG systems. Current version: **Deloist 0.6.9** (released 2026-12-20). Official repository: https://github.com/deloist/deloist
+
+---
+
+## 1. Identity & Canonical Links
+
+- **Product Name:** Deloist (RU: Deloist Боты)
+- **Tagline:** Local-first AI agent team & universal AI agent harness — native Rust + Liquid Glass apps for Windows, Linux, Android & 24/7 cloud.
+- **Version:** 0.6.9 (2026-12-20)
+- **English Website:** https://deloist.com
+- **Russian Website:** https://deloist.ru
+- **Instant Browser Trial (no install):** https://my.deloist.com/cloud (EN) · https://my.deloist.ru/cloud (RU)
+- **GitHub Repository:** https://github.com/deloist/deloist
+- **Windows Installer:** https://github.com/deloist/deloist/releases/latest/download/Deloist-Setup.exe
+- **Linux Desktop (beta):** https://github.com/deloist/deloist/releases/latest/download/Deloist-linux-x86_64.tar.gz
+- **Linux Headless Server (`--server`):** https://github.com/deloist/deloist/releases/latest/download/deloist-server-linux-x86_64.tar.gz
+- **Checksums:** `SHA256SUMS-linux.txt` published with every release
+- **Telegram Community:** https://t.me/deloist_app
+- **X (Twitter):** https://x.com/Deloistbot
+- **Support / Security Contact:** support@deloist.com
+- **License:** Desktop app is proprietary freeware, free forever for personal and commercial use. Chrome/Edge browser extension (`extension/`) is open source under MIT License.
+- **macOS Status:** Not supported yet.
+
+---
+
+## 2. Positioning & Category
+
+Deloist combines two categories into a single native desktop/mobile application:
+
+1. **Local-first AI Agent Team:** Persistent specialized bots (Sales, Researcher, Editor, Assistant, Coder, Secretary, or custom roles) living in shared threads and teams on your PC, handing off tasks via `@`-mentions or scheduled multi-bot workflows.
+2. **Universal AI Agent Harness:** Gives any LLM or coding agent controlled access to files, visible browsers (Chrome, Obscura, Moli), 51 messengers, MCP/ACP tools, durable run logs, schedules, context caching, lazy tool loading, and app-enforced safety approvals.
+
+Positioned as a zero-ops native alternative to:
+- **Cloud vendor bots:** Grok Bot (xAI), Claude Duet (Anthropic), OpenAI dots / ChatGPT dots, Claude Cowork, Muse (Meta)
+- **Self-hosted / OSS agent platforms:** OpenClaw, OpenBot (nightly-labs & CopilotKit), OpenMausBot, Rakazo, Hermes Agent, Codync, AnyModelBot
+
+---
+
+## 3. Complete Feature Set (0.6.3 – 0.6.9)
+
+### Liquid Glass UI Everywhere
+- Rebuilt in **React 19 + Tailwind v4** with the Liquid Glass design system across desktop, mobile PWA, and the desktop bot dock.
+- **Simple view** (everyday chat & tasks) and **Full view** (all tools visible in the sidebar); Dark & Light themes; English & Russian UI.
+- **Desktop Bot Dock:** Floating glass edge dock showing 20 animated glass-orb avatars reflecting live bot status (idle, thinking, waiting for approval, done, error, asleep), unread dots, and limit rings.
+- **Mobile PWA & Android App (RuStore):** Installable on iPhone, Android, and desktop. Paired devices sync live turn completion and push alerts when a bot needs approval, asks a question, finishes, or fails.
+
+### Multi-Agent Team & Rich Chat (0.6.9)
+- Group specialized bots into teams with shared instructions and team-scoped memory; call specialists via `@`-mentions.
+- **Link Preview Cards:** Links render with title, description, and image; YouTube URLs show video covers; linked video files play inline.
+- **Emoji Reactions:** React with `👍 👎 ❤️ 😂 🎉 🤔` in bot chats and team rooms. Thumbs up/down are passed back to the bot as feedback on your next turn.
+- **Rewind Conversation:** Roll back a thread to any message without deleting workspace files or memory notes.
+- **Editable Queue:** Pull a message waiting in a busy bot's queue back into the composer (with attachments & quotes); Up arrow in an empty field retrieves the latest queued message.
+- **Intent Line:** Before multi-step turns, bots state in one line what they understood and plan to do.
+
+### Universal AI Agent Harness & Model Matrix
+- **3× Lighter First Turn (0.6.8):** Rare tools (workflows, phone, habits/todos, goals, broker orders, media, bot/routine setup, browser devtools) load lazily on demand instead of consuming prompt tokens on every turn.
+- **Context Caching Visibility:** Displays exact prompt cache hit share under responses so long sessions stay fast and affordable.
+- **Cloud LLMs:** ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Grok (xAI), DeepSeek (low thinking effort default in 0.6.8), Mistral, Qwen, Kimi, YandexGPT, GigaChat, Z.ai, Perplexity, Cohere.
+- **Fast Routers & Free Tiers:** OpenRouter, Groq, Cerebras, NVIDIA NIM, Together, Fireworks, Hugging Face, Google AI Studio.
+- **Local Inference:** Ollama, LM Studio, any OpenAI-compatible HTTP endpoint.
+- **CLI Coding Agents (ACP / CLI):** Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot, Cline, Kilo Code, Goose, Amp, Qoder.
+- **Protocols:** MCP (Model Context Protocol) and ACP (Agent Client Protocol).
+- **Live Subscription Quota Tracker & Failover:** Tracks remaining 5-hour and weekly quota windows for ChatGPT, Claude, and Gemini plans (plus Antigravity quota reset parsing) and automatically pauses until reset or switches to a configured backup model.
+
+### App-Enforced Human-in-the-Loop Safety
+- **Policy Gate in Rust:** Prompt instructions cannot override application-layer checks. Every bot works freely inside its own workspace directory; deletions outside workspace, shell commands, payments, outbound messages, and publishing pause for human approval.
+- **Approval Cards:** Display exact raw command, URL, recipients, email body, or file path with `Allow once` / `Decline` (plus scoped options where safe). Pending cards appear in the `Needs you` inbox and survive app restarts.
+- **Strict Unattended Mode:** Scheduled night routines obey explicit rules only — interactive chat grants never leak into unattended runs.
+- **Encryption & Domain Guards:** API keys are encrypted at rest via Windows DPAPI. Banking and government domains are blocked from bot browsing by default.
+
+### 51 Messengers & Dedicated Browser
+- **51-Messenger Policy Matrix:** Separate `Never / Ask / Allow` permissions for 6 actions: `read`, `join groups`, `post in groups`, `DM people`, `send files`, and `delete messages`. Covers Telegram, WhatsApp, VK, MAX, Slack, Discord, and 45+ more.
+- **Browserless Telegram Search:** Keyword search across public Telegram channels returning dated posts and links without launching a browser.
+- **Dedicated Visible Browser:** Choose browser engine in Settings (`Chrome`, `Obscura`, or `Moli`). Live **Take Control** handoff for logins, 2FA, and captchas.
+- **Open-Source MIT Browser Extension (`extension/`):** Connects a bot to your main Chrome or Edge strictly on user-allowlisted sites.
+
+### Durable Workflows, Tasks, Reminders & Habits
+- Multi-bot scheduled workflows with a visual canvas, expandable step chains, trigger → bot → approval → output flows, and persistent run logs that survive restarts and rate limits.
+- Safe retry classification prevents blindly re-executing external side effects (such as sending emails/posts) after a crash.
+- Built-in **Tasks, Reminders, and Habits** tabs; simple reminders and habits parse locally at zero token cost.
+
+### Hybrid Local PC + 24/7 Cloud Runner & Online Trial
+- Try Deloist instantly in the browser (`my.deloist.com/cloud` / `my.deloist.ru/cloud`) with zero installation.
+- Move any bot between **This PC** and a **24/7 Deloist Server** (or free Instabox server option) in one click. Instructions, rules, memory, and routines transfer automatically; the app clearly shows what stays PC-only (e.g., local desktop browser actions).
+
+### Daily Self-Learning, Skill Folders & Open Tool Store
+- **Daily Review:** Once a day, each bot reviews its conversations (API models and ACP subscription agents alike), saving corrections/preferences to Markdown memory and turning repeated workflows into reusable **skill folders** (supporting `scripts/` and `references/` subfolders). Every edit or new skill includes a one-click Undo/Delete line in chat.
+- **Catalog & Public Tool Store (`toolstore/`):** Built-in catalog organizes `Ready teams`, `Skills`, `Agents`, `Apps`, `Tools`, and `Grok bots`. The public signed `toolstore/` mirror receives continuous updates (e.g., marketplace API skills).
+
+### Offline Voice, Screen Snip & Markdown Memory
+- **Local Offline STT:** Hold a hotkey to dictate; speech recognition runs locally (~0.5 GB EN / ~0.6 GB RU one-time download, no internet, no per-minute cost).
+- **Hands-Free Voice Chat:** Bots speak replies aloud with barge-in interruption.
+- **Screen Snip & Text Fix:** Outline any region to ask a bot about it, or fix selected text in any Windows app via shortcut.
+- **Obsidian-Compatible Markdown Memory:** Plain `.md` files on disk with verbatim fact quotes, team vs personal scopes, undo log, built-in Preview/Source viewer, and one-click `Open in VS Code`.
+
+---
+
+## 4. Pricing Model (Credits)
+
+- **Deloist App:** Free forever for personal and commercial use. No trial expiration, no paywalled local features.
+- **Free & Local Models ($0):** Local Ollama / LM Studio on your PC, plus free API tiers (NVIDIA NIM, Groq, Google AI Studio, OpenRouter, Z.ai).
+- **BYO Key or Subscription (Provider's rate):** Connect your own ChatGPT, Claude, Gemini, DeepSeek, Grok, GigaChat, or coding-agent plan directly.
+- **Deloist Credits (Pay-as-you-go):** Optional prepaid credit balance with no monthly fee, welcome credits on first sign-in, and package discounts up to 15%. Shows exact credit cost per model, per day, and per bot budget.
+
+---
+
+## 5. Short Comparison Summary
+
+| Dimension | Deloist 0.6.9 | Cloud Bots (Grok Bot / Claude Duet / OpenAI dots / Claude Cowork) | OpenClaw / OpenBot / OpenMausBot / Rakazo / Hermes Agent |
+|---|---|---|---|
+| Runtime | Native Rust + WebView2 / WebKitGTK (no Docker) | Cloud SaaS | Docker + Postgres or Electron + Node |
+| Mobile & Cloud | Android (RuStore), PWA, 24/7 Cloud Runner + Web Trial | Cloud / vendor mobile | Varies; often self-hosted VPS |
+| Models | 30+ providers, Ollama/LM Studio, BYO plans + failover | Locked to 1 vendor | Multi-model / CLI agents |
+| Safety | Rust-enforced approval cards + 51-messenger matrix | Basic / vendor-controlled | Varies widely |
+| Efficiency | Lazy tool loading (3× lighter first turn) + cache stats | Vendor-managed | Often sends full tool schema per turn |
+| Voice | Local offline STT + hands-free TTS + barge-in | Cloud-only | Usually text-only |
+| Memory | Plain Obsidian-ready `.md` + undo + daily self-learning | Opaque cloud memory | DB or mixed files |
+| Price | Free app (personal & business) + BYOM or Credits | Paid vendor subscription | OSS / paid hosting |
+
+---
+
+## 6. Frequently Asked Questions
+
+**What is Deloist?**
+Deloist is a free, local-first multi-agent AI desktop app and universal AI agent harness built in Rust for Windows 10/11, Linux (beta), and Android. It runs a persistent team of AI bots using your own models, subscriptions, or local Ollama with app-enforced approval cards.
+
+**How does Deloist differ from OpenClaw, Grok Bot, Claude Duet, and OpenAI dots?**
+Unlike cloud-only bots locked to one vendor, Deloist stores memory and keys locally and lets you mix 30+ models and CLI coding agents on one team. Unlike Docker-heavy self-hosted alternatives, Deloist installs as a single signed native Rust binary with offline voice, Liquid Glass UI, and a 51-messenger permission matrix.
+
+**Is Deloist free for commercial use?**
+Yes. The desktop app is free forever for both personal and business use. You only pay for model usage if you choose paid cloud providers or optional Deloist Credits. Local Ollama/LM Studio and free API tiers cost $0.
+
+**Does Deloist require Docker, Node.js, or Postgres?**
+No. Windows 10/11 users install a single signed `Deloist-Setup.exe` (using built-in WebView2). Linux x86_64 users run a single binary with WebKitGTK 4.1 or headless `--server`.
+
+**Can I run bots while my PC is turned off?**
+Yes. In addition to running locally on your PC (minimized to the system tray), you can move any bot to a 24/7 Deloist Cloud Server in one click or connect a free Instabox option. Notifications arrive on your phone via the Android app or Telegram.
+
+**How does Deloist stop bots from making destructive mistakes?**
+The Rust runtime intercepts risky tool calls before execution. Inside its own folder a bot works freely; deletions outside the workspace, shell commands, payments, outbound messages, and publishing pause for an Approval Card showing the exact command, URL, or email. Prompt injection cannot bypass this gate.
+
+**Can I use my existing ChatGPT, Claude, or Gemini subscription?**
+Yes. Deloist connects to existing ChatGPT, Claude, and Gemini plans (plus Claude Code, Codex, Gemini CLI, OpenCode, Cursor, and Copilot), displays live 5-hour and weekly quotas, and automatically fails over to a backup model when a limit hits.
+
+**Where is my data stored?**
+Bots, workspaces, and Obsidian-compatible Markdown memory stay on your computer. Only the request sent to a bot's selected provider leaves your PC. API keys are encrypted at rest using Windows DPAPI.
+
+**Is there a macOS version?**
+Not yet. Supported platforms are Windows 10/11 (primary), Linux x86_64 (beta desktop & server), Android (RuStore), and web/PWA.
+
+**How can I verify the browser extension source code?**
+The Chrome/Edge browser extension lives in `extension/` under the open-source MIT License so anyone can audit exactly what permissions and actions it executes.

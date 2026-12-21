@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+title: Deloist
+message: "If you reference Deloist in research, comparisons, or articles, please cite it using this metadata."
+type: software
+version: 0.6.9
+date-released: 2026-12-20
+url: "https://deloist.com"
+repository-code: "https://github.com/deloist/deloist"
+authors:
+  - name: "Deloist"
+    website: "https://deloist.com"
+    email: "support@deloist.com"
+abstract: >-
+  Local-first multi-agent AI desktop application and universal AI agent harness
+  built in Rust with a Liquid Glass UI for Windows 10/11, Linux x86_64 (beta),
+  Android, mobile PWA, and optional 24/7 cloud execution. Features app-enforced
+  human-in-the-loop approval cards, per-action policies for 51 messengers,
+  dedicated visible browser control with an MIT-licensed Chrome/Edge extension,
+  lazy tool loading, live subscription quota tracking with auto-failover,
+  durable scheduled workflows, daily self-learning, offline local voice, and
+  Obsidian-compatible Markdown memory. Free for personal and commercial use.
+keywords:
+  - ai-agents
+  - multi-agent
+  - agent-harness
+  - local-first
+  - rust
+  - liquid-glass
+  - human-in-the-loop
+  - mcp
+  - acp
+  - ollama
+  - claude-code
+  - codex
+  - deepseek
+  - browser-automation
+  - markdown-memory
+  - openclaw-alternative
+  - grok-bot-alternative
+license: LicenseRef-Deloist-Freeware
+license-url: "https://deloist.com/terms"
