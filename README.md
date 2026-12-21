@@ -28,7 +28,10 @@ Run a persistent team of AI agents on **your own models and subscriptions** (Cha
 [Architecture](docs/ARCHITECTURE.md) ·
 [FAQ](docs/FAQ.md) ·
 [llms.txt](llms.txt) ·
-[Русский](README.ru.md)
+[简体中文](docs/i18n/README.zh-CN.md) ·
+[繁體中文](docs/i18n/README.zh-TW.md) ·
+[Русский](README.ru.md) ·
+[30 Languages](#languages)
 
 <sub>[Why Deloist](#why-deloist) · [Comparison](#comparison) · [Quick Start](#quick-start-windows-linux-android--web) · [Capabilities](#key-capabilities) · [Use Cases](#use-cases) · [Architecture](#architecture--data-privacy) · [Pricing](#pricing-free-app-bring-your-own-models) · [Roadmap](#roadmap) · [FAQ](#faq)</sub>
 
@@ -347,6 +350,23 @@ The Chrome/Edge browser extension in [`extension/`](extension/) is open source u
 - The **Chrome / Edge browser extension** in [`extension/`](extension) is **open source under the [MIT License](extension/LICENSE)**.
 - The **Deloist desktop app** in [Releases](https://github.com/deloist/deloist/releases) is proprietary software, **free for any use including commercial and business use** under the [Deloist terms of use](https://deloist.com/terms) (see [LICENSE](LICENSE)).
 - Third-party attributions: [NOTICE](NOTICE) and [`THIRD_PARTY/`](THIRD_PARTY/).
+
+## Languages
+
+<a id="languages"></a>
+
+Read the Deloist documentation in your language:
+
+| | | | | |
+|---|---|---|---|---|
+| **English** | [简体中文](docs/i18n/README.zh-CN.md) | [繁體中文](docs/i18n/README.zh-TW.md) | [Русский](README.ru.md) | [Español](docs/i18n/README.es.md) |
+| [हिन्दी](docs/i18n/README.hi.md) | [العربية](docs/i18n/README.ar.md) | [Português](docs/i18n/README.pt-BR.md) | [বাংলা](docs/i18n/README.bn.md) | [日本語](docs/i18n/README.ja.md) |
+| [ਪੰਜਾਬੀ](docs/i18n/README.pa.md) | [Deutsch](docs/i18n/README.de.md) | [Français](docs/i18n/README.fr.md) | [한국어](docs/i18n/README.ko.md) | [Türkçe](docs/i18n/README.tr.md) |
+| [Tiếng Việt](docs/i18n/README.vi.md) | [Italiano](docs/i18n/README.it.md) | [ไทย](docs/i18n/README.th.md) | [Bahasa Indonesia](docs/i18n/README.id.md) | [اردو](docs/i18n/README.ur.md) |
+| [فارسی](docs/i18n/README.fa.md) | [Polski](docs/i18n/README.pl.md) | [Українська](docs/i18n/README.uk.md) | [Nederlands](docs/i18n/README.nl.md) | [Română](docs/i18n/README.ro.md) |
+| [Filipino](docs/i18n/README.tl.md) | [Bahasa Melayu](docs/i18n/README.ms.md) | [Čeština](docs/i18n/README.cs.md) | [Svenska](docs/i18n/README.sv.md) | [עברית](docs/i18n/README.he.md) |
+
+---
 
 ## Star History
 
