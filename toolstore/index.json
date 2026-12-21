@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "serial": 22,
+  "serial": 23,
   "items": [
     {
       "id": "skill.broker-market-data",
@@ -209,7 +209,7 @@
     },
     {
       "id": "skill.mp-ads",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "title": {
         "ru": "Реклама на WB и Ozon",
         "en": "Advertising on WB and Ozon"
@@ -243,7 +243,7 @@
         ]
       },
       "path": "skills/skill.mp-ads.json",
-      "hash": "db571bfb11e4396b934bf4589c0071594ac9c0bdf4b7a22a62b1f84c473b28d5"
+      "hash": "b9d32cdac41e84f34aa72128953c3a9eb6d40f1833e899a16d374b47bdd4434f"
     },
     {
       "id": "skill.mp-api-changes",
@@ -424,7 +424,7 @@
     },
     {
       "id": "skill.mp-card-images",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": {
         "ru": "Фото и инфографика для карточек",
         "en": "Card photos and infographics"
@@ -454,7 +454,7 @@
         ]
       },
       "path": "skills/skill.mp-card-images.json",
-      "hash": "397d7661da837e36c015dabbbc6b064ebeb2fed26cf0ded889060359e2368708"
+      "hash": "edc4ca42adbd16bfb56dea607e413c9c7dee2525696c8144e94dc44a47364251"
     },
     {
       "id": "skill.mp-card-seo",
@@ -672,7 +672,7 @@
     },
     {
       "id": "skill.mp-conformity-docs",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": {
         "ru": "Декларации и сертификаты для карточек",
         "en": "Conformity documents for cards"
@@ -705,7 +705,7 @@
         ]
       },
       "path": "skills/skill.mp-conformity-docs.json",
-      "hash": "fe9c6c513a0099d4b2e8c4a65fd0fbce1d4b45e7e54a288823a15d402159f7df"
+      "hash": "26c6a9e1c11b750cb9d7b783c21ca092c82bc2896f1a2b8446be7a4dd8f79f0f"
     },
     {
       "id": "skill.mp-deadstock",
@@ -744,7 +744,7 @@
     },
     {
       "id": "skill.mp-fbs-assembly",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": {
         "ru": "Сборка заказов FBS",
         "en": "FBS order assembly"
@@ -777,7 +777,7 @@
         ]
       },
       "path": "skills/skill.mp-fbs-assembly.json",
-      "hash": "a5a1a24bfdf93e1300db821b6c02f1c9dfc220a60394cca9c09cc32a770f6910"
+      "hash": "ef0a22a8764d9635a1b6f32fd7ac1e3947fe62abf62c6775881feae6be5c8d83"
     },
     {
       "id": "skill.mp-fbs-stocks",
@@ -993,7 +993,7 @@
     },
     {
       "id": "skill.mp-review-insights",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": {
         "ru": "Анализ отзывов: на что жалуются",
         "en": "Review insights: what buyers complain about"
@@ -1025,11 +1025,11 @@
         ]
       },
       "path": "skills/skill.mp-review-insights.json",
-      "hash": "b541a60f62a6d243ca15ff94b1ab871c1fcfac35ae249f8080a2f9c34ec24d50"
+      "hash": "369c67738c953f8ae8b35e3c08ae27048775d997b6e032afc90b607482636e1a"
     },
     {
       "id": "skill.mp-reviews",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "title": {
         "ru": "Ответы на отзывы Ozon и WB",
         "en": "Review replies on Ozon and WB"
@@ -1059,7 +1059,7 @@
         ]
       },
       "path": "skills/skill.mp-reviews.json",
-      "hash": "9bf7042d9deb9670cee0b075cf64176c1d8a4095985ec94385ccde167ab5b4bb"
+      "hash": "736f5761d5dd9d667c3cca475c34840443ee973e604a28c5956e398438797871"
     },
     {
       "id": "skill.mp-sales-report",
@@ -1304,7 +1304,7 @@
     },
     {
       "id": "skill.mp-yandex-market",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "title": {
         "ru": "Яндекс Маркет: карточки, цены, остатки",
         "en": "Yandex Market: cards, prices, stocks"
@@ -1332,7 +1332,7 @@
         ]
       },
       "path": "skills/skill.mp-yandex-market.json",
-      "hash": "3dc812158b95e3ffcc7178d78b10dab5e5dca26a3042a41d951a54de7e2a7f60"
+      "hash": "af1889ebe47a48101600344569f1cb46c9f1b03719feaf66c1b2ef43677df30e"
     },
     {
       "id": "skill.post-instagram",
