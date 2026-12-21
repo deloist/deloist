@@ -4,6 +4,54 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.6.10] — 2026-12-21
+
+### Added
+
+- **See what a bot changed and where.** In the full view, while it works and afterwards: "Edited turn.rs +2 −2", several edits in a row as one line "Changed 15 files +268 −258"; press it for the files and their diffs, and a failed edit shows in red.
+- **The changes card under an answer now lists files outside the bot's folder too,** with their full path. Files with keys never show a diff. Edits made by a console command outside the bot's folder are not listed.
+- **Files on a server:** an upload by `scp` or `rsync` shows the server (alias, domain or IP, never the login) and the path on it. Other commands over SSH show the step and the server: what they changed is not known to the app.
+- **DeepSeek sees pictures:** send a photo or a screenshot to a bot on DeepSeek Flash and it looks at it itself, nothing to switch on. The same goes for page screenshots from the browser.
+- If the chosen model cannot see pictures (DeepSeek Pro, for example), Deloist says so in the chat and names a model that can.
+
+### Changed
+
+- **Background work and the queue share one line above the message field.** Press it to open the list: a running job has particles that gather and scatter and a ticking time, one that has gone quiet stands out, and a question mark means it needs your answer.
+- **Bots hand long work to the background.** Give a big job and keep talking: the bot answers at once, an “In the background” line shows above the field, and the result arrives in the chat by itself.
+- **A task one bot gives another now ends honestly:** «done», «couldn’t do it» with the reason, or «waiting for you» — not «done» on any reply. The bot that gave the task gets the reason too, to pass it on or ask you. «Waiting for you» sits in «Needs you», and answering the assignee’s question continues the same task.
+- Bots on API models read faster: files, pages, memory and past conversations needed in one step are now opened all at once instead of one by one.
+- **Choosing a model is compact:** a column of providers on the left, models in one line with their price on the right, one "Effort" button below that also holds Fast mode and Ultracode. "+" under the column opens the connection window right over the chat.
+- The effort list ticks the level the model works at now; the separate "Auto" line is gone, it picked nothing.
+- In "Free hand" mode a bot runs code on a page in its own browser without a card. Cookies, payments, passwords, deletion and your real Chrome still ask.
+- Message reactions are drawn in the theme's icons, bot orbs have no glass rim, and fields have no heavy shadow.
+- The "Save as process" button under every answer is gone. The bot saves repeating work as a skill by itself and uses it when the same task comes up again, with no timer. It offers a schedule only when you ask for the work at a certain time.
+- A large photo is downscaled before it goes to the model (the original file stays as it was).
+- **Settings are shorter:** four tabs instead of nine, the other sections are lines under "Program". The technical fields of models, images and the browser moved to "For developers".
+- Every settings line looks the same: a sign and a name on the left, the choice or switch on the right; on a phone a wide choice goes under the name.
+- Bots see images and screenshots without a separate switch: the app knows which model sees them. If it does not know and the model refuses a picture, it repeats the request without it.
+- The app picks the temperature and the history length itself. One "Stay awake for the bots" switch instead of two, and one for updates: when off, it only tells you about a new version.
+- "Report" and "Usage and limits" share one screen. While a new week is empty, the report shows the previous one.
+
+### Fixed
+
+- **A model, effort or speed changed in the middle of a conversation works from the next message.** Claude, Codex and other agents used to learn about it only after the program was restarted.
+- A cut-off or garbled tool call is no longer run: the bot gets the real reason and retries or writes in parts. A call missing a required field does not start — before, writing a file with no content could wipe it.
+- Bots read long documents to the end: files open in parts, and a long tool answer arrives with its beginning, its end and a note about what was skipped — before, the bot silently got only the beginning.
+- A long conversation keeps what matters: when it is compacted, your first request and conditions stay in the summary, the summary is no longer cut mid-word, and an unfinished model answer does not replace the previous one.
+- **The background memory pass no longer sends permission cards** and no longer picks up the bot's interrupted work.
+- A bot no longer goes silent after "taking the next question": it does the step it named in the same turn.
+- The glass effect no longer disappears for good after one slow start.
+- The model, context, permissions and appearance windows are never empty, and the chat does not show through them; long lists fade softly at the edge.
+- The other windows and menus are opaque too, and a long bot menu no longer runs off the screen: "Delete bot" is always within reach.
+- On a phone, labels, tabs and tables are no longer cut off mid-word; delete buttons are red again.
+- A permission card shows the command once.
+- The daily token limit for routines counts only paid tokens: cache reads and subscription agents are left out, and a subscription bot no longer stops on it. The old one-million limit the program set by itself is gone; you can set your own in the settings.
+- A bot no longer asks the same question twice: it sees that the card is waiting for you, and a cancelled question disappears.
+- Every action in the "Worked for …" list has its own icon again instead of the same check mark; each action takes one line, and a press shows the whole command.
+- The shield by the message field explains in plain words what is allowed in this conversation, and its text no longer runs past the edge.
+- An answered permission card no longer gets squashed with its check mark cut off; it matches the cards around it.
+- The message field is as wide as the conversation; "Conversation contents" moved to the chat header.
+
 ## [0.6.9] — 2026-12-20
 
 ### Added
