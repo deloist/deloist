@@ -4,6 +4,37 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.6.11] — 2026-12-22
+
+### Added
+
+- **Your credits and “Top up” are on the first screen:** at the right of the header on a wide window, on a line under it on a narrow one and on a phone. A guest of the trial sees “Sign up” instead of “Top up”. Under five credits a warm dot appears next to the sum.
+- **Top up by QR code through SBP.** Choose SBP, point your phone camera at the code in the window and confirm the payment in your bank: the credits arrive by themselves. On a phone the payment opens right away, cards and other ways stay next to it.
+- **The app checks what “done” means.** When a bot sets a goal or a routine it names the conditions: a file exists and contains what is needed, a command or test passes, a page responds. They show as one line, “I will check: …”. While a condition fails, the goal stays open and the run does not count, and you see which one failed. A command condition gets the same permissions as any command of the bot.
+- **Claude and Codex bots can set goals too.** They had no goal tools before.
+- **A goal keeps going until it is done.** Press Run and the bot takes turn after turn until the program sees the conditions are met. It stops when it needs you, after two steps in a row without progress, after 20 steps or 12 hours, at the token limit or on Stop; the card shows the step it is on and why it stopped.
+- **A monthly routine review.** For each one: what it spent, when it last produced a result, and advice to keep, run less often, merge or remove it, with a button next to it. Nothing changes until you press it; a watchdog routine that stays silent while all is well is never advised for removal.
+- **Started, not finished.** The daily conversation review notices something you said you would do and dropped, and shows your own words and a ready next step under the bot's answer — three a day at most. Take it on, snooze, discard or "never remind me"; nothing is sent by itself.
+- **A repeating request can become a routine.** Ask for the same thing three times in an even rhythm and a ready routine with its schedule appears under the answer: "Yes" creates it, "Don't suggest this" is remembered forever.
+- **A receipt for every action that leaves your computer.** Sent an email, published, booked or paid: a card appears under the answer with whom and what, from which account, what it cost and how to undo it. “Confirmed” shows only when the service itself answered, otherwise a yellow “not confirmed” and where to check. All receipts are listed in the bot profile under Permissions.
+- **Facts from the web with a checked quote.** The bot links the phrase itself, so the page opens right on it. Deloist checks that the phrase is on that page: “not found on the page” if it is not, “not checked” when there is nothing to check against (a sign-in, a script, a page the agent read on its own). No extra model calls.
+- **Four everyday skills in the catalog:** home rental contract review (risk table and what to ask to change), rental deposit recovery (what the landlord may keep and a draft claim), clinic bill check and job posting decoder. Based on Russian law and shown in the Russian interface only; not legal or medical advice, a claim is only drafted, never sent. If the bot cannot read a PDF, it asks for photos of the pages or the text.
+
+### Changed
+
+- **Claude Opus 5.6 and Sonnet 5.6** are in the Deloist models, next to 5.5. With your own Anthropic key a bot uses 5.6 until the list of models has loaded.
+- **In the cloud and on the phone you top up right inside the app,** with the same form as on the computer instead of a page on the site.
+- **The interface answers your presses and never flashes blank:** list rows and round buttons light up when pressed, a waiting sign shows while a screen opens, tabs and settings screens change softly, and the side panel on a phone slides away instead of vanishing. With reduced motion on in the system there are no animations.
+- The small “Demo” and “Context” buttons are easier to tap on a phone.
+
+### Fixed
+
+- **Linux protection with the sandbox off.** Bot commands were parsed by Windows rules: a `/…` path could read the app's own files or delete things outside the bot's folder without a card. Paths, quotes, `cd` and `$` expansion are now read the way a Linux shell reads them, and the server's own environment (`/proc/…/environ`) can no longer be read with the file tools. The cloud version was not affected: commands are disabled there.
+- The top-up window shows the packages and discounts again.
+- Habits no longer repeat “Mark: …” under the habit name.
+- On a phone a long bot name in an empty chat no longer runs over the header buttons, and the chosen settings tab is not cut off at the edge.
+- The screen behind no longer shows through the field of the bot search window.
+
 ## [0.6.10] — 2026-12-21
 
 ### Added
