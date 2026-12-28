@@ -4,6 +4,38 @@ Format — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions �
 
 ## [Unreleased]
 
+## [0.6.12] — 2026-12-28
+
+### Added
+
+- **A bot studies your business before it starts.** When you make a bot you can tell it about the business: links, text, files (Word, Excel, plain text). Before it starts you see how many pages it will read and about what it costs. It reads only the sites you name, puts the essentials into memory and ways of working into skills, and tells you what it understood; correct it right in the chat. What one bot has studied, a new one takes without reading or paying again. With a subscription alone, without a Deloist model or a key, it does not work yet.
+- **Programs made of tools.** A hundred letters or twenty pages go through one short program instead of one action at a time: faster and cheaper. Everything that is written or sent is asked about on one card with every row: to whom and what. The first failure stops the list. Payments, deletion, keys and anything under “Always ask” are still asked one by one. It is off: turn it on in the bot's settings (“Programs made of tools”), only for bots on API models and not in the cloud.
+- **See what the bot does in a Windows program.** While a bot works in a program, a live picture of its window sits next to the chat: where the bot's cursor is, what it clicked, what it is doing now, and a Stop button. Start using that program yourself and the bot waits. Banks, passwords, consoles and Deloist itself are never shown.
+- **Background jobs are seen through.** When a job ends, the bot picks up what comes next on its own: data collected — the table gets made. A busy bot finishes its turn first; if you stopped the job, it does not go on. No more than three times in a row without you, and the spending limits apply.
+- **A “Background jobs” panel** in the chat's “…” menu: what is running, what is scheduled and what has ended.
+- **A job survives a restart of the program.** Searching, reading, files and tables go on by themselves. If sending, paying or deleting was cut off and it is unknown whether it went through, the bot asks you instead of doing it again.
+- **A routine checks with a script before it calls the bot.** The bot writes the check itself (a site, a file, anything) and you allow it once on a card. While there is nothing new the model is not called and no credits are spent. If the bot changes the code you are asked again. It does not work in the cloud, where there is no console.
+- **Missed runs one by one.** A routine can be told to run every term that passed while the computer slept (up to 12 hours old), not only the last one.
+- **Several browser actions in one call.** A bot can fill a form or press through several buttons at once: faster and cheaper. Cards and bans are the same as one by one. The bot stops after sending, paying or deleting, and at any surprise (a missing button, another page, a dialog).
+- **A check before “done” in chat.** When you ask for a result — a file, a table, several things at once — the answer shows part by part what is done, what was not checked, and what did not work out and why. The app checks files and pages itself, with no new permission cards. The bot finishes what is missing on its own, twice at most, without repeating sends or payments.
+- **A mini app under the answer.** A to-do list, a calculator or a comparison right in the chat: checkboxes, fields, sliders, a table and formulas count at once, with no model call, and what you enter survives a restart. It goes to the bot only when you press “Send to the bot” and see exactly what will be sent.
+- **Site tricks add up on their own.** When a bot finds a way that works on a website after failing, it writes it down, and next time any of your bots gets it as soon as it opens the site. The notes stay on your computer only; you can read and delete any of them on the shared memory screen. Passwords, codes, emails and phone numbers are not written there.
+- **Our website hints now update without a new app version** — by a signed list, like the skill store.
+- **Skills that help.** The program notes whether a skill helped: from the check before “done”, your 👍/👎 and a correction such as “that’s wrong, redo”. Skills shows the score. After three failures in a row the bot rewrites its own skill and says so in one line; if the rewritten one keeps failing, it offers to delete it. Skills it did not write change only with your yes on a card, and nothing is saved after work that failed.
+
+### Changed
+
+- **A long conversation no longer makes you wait.** The bot writes the summary of older history ahead of time, after it answers, and uses it on the next turn. It first shortens old, large tool results: often that is enough and no summary is needed. The full text stays in the log.
+- **New conversations and helpers are cheaper and faster.** A bot’s private chat, its team chat and its helper now start the request to the model with exactly the same text, so the provider serves that part from its cache. A helper on a different model does not share the cache.
+
+### Fixed
+
+- **The next step starts by itself again.** The 10-second countdown was reset whenever something happened in the app, such as another bot working: the ring filled up but the step never went. Now the ring fills, turns into a check, and the step goes.
+- **Three next steps under every bot's answer.** Bots on Deloist models never offered them, and Claude, Codex and other agents rarely did.
+- “What this turn changed” no longer lists the service files `AGENTS.md` and `CLAUDE.md` that Deloist writes itself. Your own files with these names show as before.
+- **Posting to X works on the first try more often.** When X does not show the new post window at its direct address, the bot opens it with the button on the home page.
+- A bot can no longer put a check command into a process step without your permission.
+
 ## [0.6.11] — 2026-12-22
 
 ### Added
